@@ -4,6 +4,7 @@ uvicorn[standard]
 python-multipart
 python-dotenv
 pydantic>=2
+pytest>=7.0
 
 # --- Images ---
 pillow
