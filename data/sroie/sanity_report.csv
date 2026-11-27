@@ -1,0 +1,43 @@
+﻿id;warning
+X51005268275;same company, date and total as another receipt (possible duplicate)
+X51005301666;same company, date and total as another receipt (possible duplicate)
+X51005337867;no 5-digit postcode in address
+X51005337867;very short address ('SRI RAMPAI')
+X51005442366;no 5-digit postcode in address
+X51005447841;no 5-digit postcode in address
+X51005447842;no 5-digit postcode in address
+X51005447842;same company, date and total as another receipt (possible duplicate)
+X51005447844;no 5-digit postcode in address
+X51005447851;no 5-digit postcode in address
+X51005447859;no 5-digit postcode in address
+X51005582745;no 5-digit postcode in address
+X51005605295;no 5-digit postcode in address
+X510056849111;same company, date and total as another receipt (possible duplicate)
+X51005684949;same company, date and total as another receipt (possible duplicate)
+X51005724623;no 5-digit postcode in address
+X51005742110;same company, date and total as another receipt (possible duplicate)
+X51005746210;no 5-digit postcode in address
+X51005757233;no 5-digit postcode in address
+X51005763964;same company, date and total as another receipt (possible duplicate)
+X51005763999;no 5-digit postcode in address
+X51006008206;address contains phone/tax/web text
+X51006008206;no 5-digit postcode in address
+X51006311714;no 5-digit postcode in address
+X51006327960;no 5-digit postcode in address
+X51006328345;no 5-digit postcode in address
+X51006328937;no 5-digit postcode in address
+X51006349081;no 5-digit postcode in address
+X51006350737;no 5-digit postcode in address
+X51006388068;no 5-digit postcode in address
+X51006401977;no 5-digit postcode in address
+X51006414702;no 5-digit postcode in address
+X51006414715;no 5-digit postcode in address
+X51006556654;total is zero or negative (-6.42)
+X51006556723;total is zero or negative (-5.09)
+X51006619509;no 5-digit postcode in address
+X51006619784;no 5-digit postcode in address
+X51006856982;no 5-digit postcode in address
+X51007579719;no 5-digit postcode in address
+X51007846387;no 5-digit postcode in address
+X51009447842;no 5-digit postcode in address
+X51009447842;same company, date and total as another receipt (possible duplicate)
