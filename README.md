@@ -71,14 +71,14 @@ receipt-extraction-llm/
 
 | # | Name | Role | Owns |
 |---|------|------|------|
-| 1 | | Team Leader / Integration Engineer | `app/main.py`, `run.py`, README |
-| 2 | | OCR Pipeline Engineer | `app/ocr_pipeline/` |
-| 3 | | VLM Engineer | `app/vlm_pipeline/` |
-| 4 | | Extraction & Schema Engineer | `app/extraction/` |
-| 5 | | Data Engineer | `data/` |
-| 6 | | Evaluation Engineer | `evaluation/` |
-| 7 | | Frontend / UI Developer | `ui/` |
-| 8 | | Benchmark & Research Engineer | `benchmark/` |
+| 1 | İrem Akıncı | Team Leader / Integration Engineer | `app/main.py`, `run.py`, README |
+| 2 | Furkan Canik | OCR Pipeline Engineer | `app/ocr_pipeline/` |
+| 3 | Tuğba Gül | VLM Engineer | `app/vlm_pipeline/` |
+| 4 | Zeynep Azra Günden | Extraction & Schema Engineer | `app/extraction/` |
+| 5 | Dilruba Şeker | Data Engineer | `data/` |
+| 6 | Zeynep Dilara Köse | Evaluation Engineer | `evaluation/` |
+| 7 | Hümeyra Koçtemiz | Frontend / UI Developer | `ui/` |
+| 8 | Zuhal Çolak | Benchmark & Research Engineer | `benchmark/` |
 
 ## Rules for the team
 
