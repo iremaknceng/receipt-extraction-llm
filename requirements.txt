@@ -1,0 +1,26 @@
+# --- Backend (1) ---
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic>=2
+
+# --- Images ---
+pillow
+
+# --- OCR pipeline (2): uncomment what you use ---
+# pytesseract
+# easyocr
+# paddleocr
+# opencv-python
+
+# --- VLM / LLM (3, 4): uncomment what you use ---
+# google-genai
+# openai
+
+# --- UI (7): pick one ---
+# gradio
+# streamlit
+
+# --- Evaluation / benchmark (6, 8) ---
+# pandas
