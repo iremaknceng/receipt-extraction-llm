@@ -11,9 +11,9 @@ pillow
 
 # --- OCR pipeline (2): uncomment what you use ---
 # pytesseract
-# easyocr
+easyocr
 # paddleocr
-# opencv-python
+opencv-python
 
 # --- VLM / LLM (3, 4): uncomment what you use ---
 # google-genai
