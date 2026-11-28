@@ -1,11 +1,12 @@
 """Comparison rules and metrics. Owner: (6) Evaluation Engineer.
 
-Implements section 2 of data/etiketleme_kurallari.md (v1.1). Standard library only.
+Implements section 2 of data/etiketleme_kurallari.md (v1.2). Standard library only.
 
 Rules:
   date     exact match after YYYY-MM-DD normalisation
   total    equal as numbers
-  company  similarity >= 0.90 with `company` or any of `company_aliases`
+  company  similarity >= 0.90 with `company` or any of `company_aliases`,
+           OR one of them appears in the prediction as whole words (v1.2)
   address  similarity >= 0.90
 
 Similarity is difflib.SequenceMatcher(None, a, b).ratio() on normalised text.
@@ -55,6 +56,12 @@ def similarity(a: Any, b: Any) -> float:
     return difflib.SequenceMatcher(None, normalize_text(a), normalize_text(b)).ratio()
 
 
+def contains_words(text: Any, part: Any) -> bool:
+    """True if normalised `part` appears in normalised `text` as whole words (rules v1.2, section 2)."""
+    t, w = normalize_text(text), normalize_text(part)
+    return bool(w) and f" {w} " in f" {t} "
+
+
 def to_number(value: Any) -> Optional[float]:
     if is_missing(value):
         return None
@@ -90,7 +97,8 @@ def field_match(field: str, gold: dict, pred: dict) -> bool:
         return gn is not None and pn is not None and abs(gn - pn) < 1e-6
     if field == "company":
         candidates = [g, *gold.get("company_aliases", [])]
-        return any(similarity(c, p) >= SIMILARITY_THRESHOLD for c in candidates)
+        return any(similarity(c, p) >= SIMILARITY_THRESHOLD or contains_words(p, c)
+                   for c in candidates)
     if field == "address":
         return similarity(g, p) >= SIMILARITY_THRESHOLD
     raise ValueError(f"unknown field: {field}")

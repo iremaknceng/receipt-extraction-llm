@@ -1,7 +1,7 @@
 # Evaluation – Owner: (6) Zeynep Dilara Köse
 
 Compares each pipeline's output with the ground truth and produces the results table.
-Comparison rules: [`data/etiketleme_kurallari.md`](../data/etiketleme_kurallari.md), section 2 (v1.1).
+Comparison rules: [`data/etiketleme_kurallari.md`](../data/etiketleme_kurallari.md), section 2 (v1.2).
 Standard library only for scoring; `run_predictions.py` additionally needs `python-dotenv` and the app code.
 
 ## Files
@@ -40,7 +40,7 @@ A receipt with no prediction, or with `error`, counts as all four fields wrong.
 ## Metrics
 
 - **Correct** per field: `date` exact match, `total` equal as number, `company` and `address` similarity ≥ 0.90
-  (`difflib.SequenceMatcher` on normalised text; `company` also accepts `company_aliases`). Threshold is fixed and must not change after measuring.
+  (`difflib.SequenceMatcher` on normalised text; `company` also accepts `company_aliases`; for `company` a prediction is also correct if the label or an alias appears in it as whole words, v1.2). Threshold is fixed and must not change after measuring.
 - **Accuracy** per field = correct / receipts. **All 4 fields correct** = receipts where every field is correct.
 - **Precision / recall / F1** per field, with: TP = gold present and prediction present and correct; FP = prediction present and wrong;
   FN = gold present and not correct (wrong or missing). **Micro F1** pools all four fields.
