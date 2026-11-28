@@ -2,7 +2,7 @@ import json
 
 from evaluation import evaluate
 from evaluation.metrics import (
-    compare_receipt, field_match, normalize_text, score, similarity, wilson_interval,
+    compare_receipt, contains_words, field_match, normalize_text, score, similarity, wilson_interval,
 )
 
 GOLD = {
@@ -46,6 +46,19 @@ def test_company_alias_accepted():
     assert field_match("company", GOLD, {"company": "Starbucks Coffee"})
     assert field_match("company", GOLD, {"company": "starbucks coffee shaya kahve san ve tic a s"})
     assert not field_match("company", GOLD, {"company": "MIGROS TICARET A.S."})
+
+
+def test_company_contains_whole_words_v12():
+    gold = {"company": "SECRET RECIPE RESTAURANT", "company_aliases": []}
+    pred = "SECRET RECIPE RESTAURANT SECRET RECIPE MANUFACTURING SDN BHD"
+    assert similarity(gold["company"], pred) < 0.90
+    assert field_match("company", gold, {"company": pred})
+    assert field_match("company", {"company": "DEWINA HOST SDN BHD"},
+                       {"company": "BURGER KING DEWINA HOST SDN BHD"})
+    assert not field_match("company", {"company": "AEON"}, {"company": "AEONIX"})
+    assert contains_words("AEON CO. (M) BHD", "AEON")
+    assert not contains_words("ANYTHING", "")
+    assert not field_match("company", gold, {"company": "MIGROS TICARET A.S."})
 
 
 def test_address_threshold_boundary():
