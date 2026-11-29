@@ -6,7 +6,7 @@ valid JSON) with app/extraction/retry.py, the same as in the OCR pipeline.
 
 Choosing the model (in .env):
     VLM_PROVIDER=gemini            (default; "ollama" is a stub for later)
-    VLM_MODEL=gemini-3.8-flash     (default for the gemini provider, same as pipeline A)
+    VLM_MODEL=gemini-3.5-flash     (default for the gemini provider, same as pipeline A)
     GEMINI_API_KEY=...             (never written in code)
 
 Quick test:
@@ -24,7 +24,7 @@ from app.extraction.retry import extract_with_retry
 from app.extraction.schema import Receipt
 
 DEFAULT_MODELS = {
-    "gemini": "gemini-3.8-flash",
+    "gemini": "gemini-3.5-flash",
     "ollama": "qwen2.5vl",  # not implemented yet, see call_ollama()
 }
 
