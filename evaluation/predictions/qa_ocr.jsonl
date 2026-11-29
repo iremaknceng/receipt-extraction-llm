@@ -1,0 +1,24 @@
+{"qid": "Q01", "answer": "77,27", "evidence": "TOPKDV *77,27", "latency_s": 5.232, "error": null}
+{"qid": "Q02", "answer": "Nakit yapılmış.", "evidence": "NAKİT '850,00", "latency_s": 2.16, "error": null}
+{"qid": "Q03", "answer": null, "evidence": null, "latency_s": 2.578, "error": null}
+{"qid": "Q04", "answer": "Türkiye İş Bankası", "evidence": "MAXIPUAN 4245 REF ONAY KODU IS ISYERI 2 TERMINAL ID:= 440 BANKASI YER NO 7102/002/024", "latency_s": 2.986, "error": null}
+{"qid": "Q05", "answer": "18:34:59", "evidence": "Saat 18: 34 59", "latency_s": 6.393, "error": null}
+{"qid": "Q06", "answer": null, "evidence": null, "latency_s": 8.188, "error": null}
+{"qid": "Q07", "answer": "0035", "evidence": "FİŞ NO: 0035", "latency_s": 9.44, "error": null}
+{"qid": "Q08", "answer": "Kredi Kartı", "evidence": "Kredi Karn '275,00", "latency_s": 8.206, "error": null}
+{"qid": "Q09", "answer": "TEB", "evidence": "TEB\n... TÜRK EKONOMt BANKASI A.$", "latency_s": 2.676, "error": null}
+{"qid": "Q10", "answer": "97,50 TL", "evidence": "SUtAS YCGLRT 2000 G? Uno IKI KAT TAHILLI 81 81 *149,95 *97,50", "latency_s": 4.526, "error": null}
+{"qid": "Q11", "answer": "Fişte 3 farklı ürün var.", "evidence": "SUtAS YCGLRT 2000 G? Uno IKI KAT TAHILLI 81 81 *149,95 *97,50\nEKMEK 3OL TAHILLI 23 81 *30,00", "latency_s": 3.602, "error": null}
+{"qid": "Q12", "answer": "0,99 TL", "evidence": "KDV *0,99", "latency_s": 7.659, "error": null}
+{"qid": "Q13", "answer": "TRY 2.707,50", "evidence": "Mal Hiznet Toplam Tutari TRY2.707,50", "latency_s": 4.546, "error": null}
+{"qid": "Q14", "answer": "198,22", "evidence": "TOPKDV *198,22", "latency_s": 4.432, "error": null}
+{"qid": "Q15", "answer": "15,84", "evidence": "TOPKDV TOPLAM *1-600,17 *15,84", "latency_s": 3.133, "error": null}
+{"qid": "Q16", "answer": "179,90 TL", "evidence": "T Profiterol (500 GR) 81 *179,90", "latency_s": 3.53, "error": null}
+{"qid": "Q17", "answer": "1,00 TL", "evidence": "ALISVERİŞ POŞETİ 43 520 *1,00", "latency_s": 3.831, "error": null}
+{"qid": "Q18", "answer": "104,00", "evidence": "*104 00 -", "latency_s": 3.601, "error": null}
+{"qid": "Q19", "answer": "200,00 TL", "evidence": "Latte %10 *200,00", "latency_s": 2.681, "error": null}
+{"qid": "Q20", "answer": "21:41", "evidence": "SAAT : 21 :41", "latency_s": 1.941, "error": null}
+{"qid": "Q21", "answer": null, "evidence": null, "latency_s": 2.365, "error": null}
+{"qid": "Q22", "answer": "Fişte bahşiş bilgisi bulunmamaktadır.", "evidence": null, "latency_s": 3.739, "error": null}
+{"qid": "Q23", "answer": null, "evidence": null, "latency_s": 4.834, "error": null}
+{"qid": "Q24", "answer": null, "evidence": null, "latency_s": 2.37, "error": null}

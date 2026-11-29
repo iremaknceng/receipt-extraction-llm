@@ -1,0 +1,24 @@
+{"qid": "Q01", "answer": "77,27", "evidence": "TOPKDV\n*77,27", "latency_s": 1.893, "error": null}
+{"qid": "Q02", "answer": "Nakit", "evidence": "NAKİT : *850,00", "latency_s": 1.434, "error": null}
+{"qid": "Q03", "answer": "45,45 TL", "evidence": "TOPKDV *45,45", "latency_s": 1.447, "error": null}
+{"qid": "Q04", "answer": "IS BANKASI", "evidence": "IS BANKASI", "latency_s": 1.448, "error": null}
+{"qid": "Q05", "answer": "18:34:59", "evidence": "SAAT    : 18:34:59", "latency_s": 6.971, "error": null}
+{"qid": "Q06", "answer": "%20", "evidence": "BİJUTERİ  %20  *200,00", "latency_s": 2.672, "error": null}
+{"qid": "Q07", "answer": "0035", "evidence": "FİŞ NO: 0035", "latency_s": 2.364, "error": null}
+{"qid": "Q08", "answer": "Kredi Kartı", "evidence": "Kredi Kartı\t*275,00", "latency_s": 2.063, "error": null}
+{"qid": "Q09", "answer": "TEB (Türk Ekonomi Bankası)", "evidence": "TEB\nMERSIS : 1\nTÜRK EKONOMİ BANKASI A.Ş.", "latency_s": 1.246, "error": null}
+{"qid": "Q10", "answer": "149,95", "evidence": "SUTAS YOGLRT 2000 GR \t%1 \t*149,95", "latency_s": 1.332, "error": null}
+{"qid": "Q11", "answer": "3", "evidence": "UNO IKI KAT TAHILLI\nSUTAS YOGLRT 2000 GR\nEKMEK 30L TAHILLI 23", "latency_s": 1.444, "error": null}
+{"qid": "Q12", "answer": "*0,99", "evidence": "KDV                      *0,99", "latency_s": 2.493, "error": null}
+{"qid": "Q13", "answer": "TRY2.707,50", "evidence": "Mal Hizmet Toplam Tutari\nTRY2.707,50", "latency_s": 1.314, "error": null}
+{"qid": "Q14", "answer": "198,22 TL", "evidence": "TOPKDV *198,22", "latency_s": 1.301, "error": null}
+{"qid": "Q15", "answer": "15,84", "evidence": "TOPKDV *15,84", "latency_s": 1.587, "error": null}
+{"qid": "Q16", "answer": "179,90 TL", "evidence": "T. Profiterol (500 GR) %1 *179,90", "latency_s": 1.446, "error": null}
+{"qid": "Q17", "answer": "1,00", "evidence": "ALIŞVERİŞ POŞETİ 43  %20  *1,00", "latency_s": 1.752, "error": null}
+{"qid": "Q18", "answer": "104,00 TL", "evidence": "50TLNESQUIK1KG195TL   *104,00-", "latency_s": 1.444, "error": null}
+{"qid": "Q19", "answer": "200,00 TL", "evidence": "Latte \t %10 \t *200,00", "latency_s": 1.321, "error": null}
+{"qid": "Q20", "answer": "21:41", "evidence": "SAAT: 21:41", "latency_s": 1.171, "error": null}
+{"qid": "Q21", "answer": null, "evidence": null, "latency_s": 1.236, "error": null}
+{"qid": "Q22", "answer": null, "evidence": null, "latency_s": 1.024, "error": null}
+{"qid": "Q23", "answer": null, "evidence": null, "latency_s": 1.256, "error": null}
+{"qid": "Q24", "answer": null, "evidence": null, "latency_s": 1.444, "error": null}
