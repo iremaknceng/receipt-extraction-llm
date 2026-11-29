@@ -199,7 +199,16 @@ def main(argv=None) -> None:
     latencies = {m: latency_stats(p.get("latency_s") for p in preds)
                  for m, preds in preds_by_method.items()}
 
-    parts = [f"# Results: {args.set} (n = {len(golds)})\n",
+    models = {m: sorted({p["model"] for p in preds if p.get("model")}) for m, preds in preds_by_method.items()}
+    for m, used in models.items():
+        if len(used) > 1:
+            print(f"[{m}] WARNING: predictions come from several models {used}; "
+                  "re-run so that one model produced the whole file", file=sys.stderr)
+    if len({tuple(v) for v in models.values()}) > 1:
+        print(f"WARNING: methods used different models: {models}", file=sys.stderr)
+    model_line = "Models: " + "; ".join(f"{m} = {', '.join(v) or 'not recorded'}" for m, v in models.items())
+
+    parts = [f"# Results: {args.set} (n = {len(golds)})\n", model_line + "\n",
              results_table(scores, latencies), "\n\n## Confidence intervals\n", ci_table(scores)]
     for a, b in combinations(preds_by_method, 2):
         parts += [f"\n\n## Paired comparison: {a} vs {b}\n", paired_table(golds, matches, a, b)]

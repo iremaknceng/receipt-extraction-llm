@@ -11,7 +11,9 @@ Standard library only for scoring; `run_predictions.py` additionally needs `pyth
 | `metrics.py` | Normalisation, per-field comparison rules, accuracy, precision/recall/F1, Wilson 95% CI |
 | `evaluate.py` | Reads predictions of one or more methods, writes the results table and error list |
 | `run_predictions.py` | Runs the OCR+LLM or VLM pipeline over a test set and saves predictions + latency |
-| `tests/test_metrics.py` | `python -m pytest evaluation` |
+| `qa.py` | Scores the question-answering set (`data/qa/questions.jsonl`), raw counts |
+| `run_qa_predictions.py` | Asks the 24 questions to the OCR+LLM or VLM pipeline |
+| `tests/` | `python -m pytest evaluation` |
 | `predictions/` | Saved predictions (`<method>_<set>.jsonl`) |
 | `results/<set>/` | `results_table.md`, `results_table.csv`, `per_receipt.csv`, `errors.md` |
 
@@ -31,6 +33,17 @@ python -m evaluation.evaluate --set sroie-subset100 \
 
 Sets: `sroie-subset100` (main result, 100 receipts), `sroie-test` (347), `turkish-test` (17, extra observation, report raw counts),
 `turkish-dev` (5, only for tuning prompts, never in the final table).
+
+## Question answering (24 questions)
+
+```bash
+python -m evaluation.run_qa_predictions --method ocr
+python -m evaluation.run_qa_predictions --method vlm      # add --resume to retry failed questions
+python -m evaluation.qa --pred "OCR+LLM=evaluation/predictions/qa_ocr.jsonl" --pred "VLM=evaluation/predictions/qa_vlm.jsonl"
+```
+
+Rules (`data/qa/README.md`): `number` = first number in the answer equals an accepted value; `text` = an accepted answer appears as whole words;
+`none` = answer is empty/null (hallucination check). Reported as raw counts, e.g. "17 of 20 answerable, 3 of 4 unanswerable".
 
 ## Prediction file format
 
