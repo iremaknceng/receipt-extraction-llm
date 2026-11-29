@@ -119,18 +119,28 @@ def satirlara_diz(sonuclar):
     return "\n".join("  ".join(t for _, t in sorted(s)) for s in satirlar)
 
 
-def run_ocr_pipeline(image_bytes: bytes, llm: Optional[Callable[[str], str]] = None) -> Receipt:
+def run_ocr_pipeline(
+    image_bytes: bytes,
+    llm: Optional[Callable[[str], str]] = None,
+    question: Optional[str] = None,
+) -> Receipt:
     text = ocr_text(image_bytes)  # (2) bitti
     if llm is None:
         # TODO (4): LLM çağıran fonksiyonu (prompt -> cevap metni) buraya bağla
         return Receipt()
     from app.extraction.retry import extract_from_ocr_text
-    result = extract_from_ocr_text(text, llm)
+    result = extract_from_ocr_text(text, llm, question=question)
     return result.receipt or Receipt()
 
 
-def run_ocr_pipeline_detailed(image_bytes: bytes, llm: Optional[Callable[[str], str]] = None) -> dict:
+def run_ocr_pipeline_detailed(
+    image_bytes: bytes,
+    llm: Optional[Callable[[str], str]] = None,
+    question: Optional[str] = None,
+) -> dict:
     """Arayüz (7) için: fiş bilgileri + OCR metni + LLM deneme sayısı.
+
+    question: kullanıcının fişe dair sorusu (örn. "Toplam ne kadar?"), LLM'e iletilir.
 
     Dönen sözlük:
         receipt  -> fiş alanları (Receipt.model_dump)
@@ -144,7 +154,7 @@ def run_ocr_pipeline_detailed(image_bytes: bytes, llm: Optional[Callable[[str], 
         return {"receipt": Receipt().model_dump(mode="json"), "ocr_text": text,
                 "attempts": 0, "error": None}
     from app.extraction.retry import extract_from_ocr_text
-    result = extract_from_ocr_text(text, llm)
+    result = extract_from_ocr_text(text, llm, question=question)
     return {
         "receipt": (result.receipt or Receipt()).model_dump(mode="json"),
         "ocr_text": text,
