@@ -16,7 +16,7 @@ easyocr
 opencv-python
 
 # --- VLM / LLM (3, 4): uncomment what you use ---
-# google-genai
+google-genai
 # openai
 
 # --- UI (7): pick one ---
