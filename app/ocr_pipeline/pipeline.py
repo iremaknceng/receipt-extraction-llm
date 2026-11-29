@@ -126,8 +126,8 @@ def run_ocr_pipeline(
 ) -> Receipt:
     text = ocr_text(image_bytes)  # (2) bitti
     if llm is None:
-        # TODO (4): LLM çağıran fonksiyonu (prompt -> cevap metni) buraya bağla
-        return Receipt()
+        from app.extraction.llm_client import call_llm
+        llm = call_llm
     from app.extraction.retry import extract_from_ocr_text
     result = extract_from_ocr_text(text, llm, question=question)
     return result.receipt or Receipt()
@@ -150,9 +150,8 @@ def run_ocr_pipeline_detailed(
     """
     text = ocr_text(image_bytes)
     if llm is None:
-        # TODO (4): LLM bağlanınca attempts gerçek değeri gösterecek
-        return {"receipt": Receipt().model_dump(mode="json"), "ocr_text": text,
-                "attempts": 0, "error": None}
+        from app.extraction.llm_client import call_llm
+        llm = call_llm
     from app.extraction.retry import extract_from_ocr_text
     result = extract_from_ocr_text(text, llm, question=question)
     return {
