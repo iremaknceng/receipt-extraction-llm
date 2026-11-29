@@ -1,59 +1,57 @@
 from __future__ import annotations
 
-import os
+from typing import Optional
 
 from dotenv import load_dotenv
 
-DEFAULT_MODEL = "gemini-3.8-flash"
-TIMEOUT_MS = 60_000
-RETRY_ATTEMPTS = 4
-RETRY_STATUS_CODES = [408, 429, 500, 502, 503, 504]
-
-_client = None
-
-
-def http_options():
-    from google.genai import types
-
-    return types.HttpOptions(
-        timeout=TIMEOUT_MS,
-        retry_options=types.HttpRetryOptions(
-            attempts=RETRY_ATTEMPTS,
-            initial_delay=2.0,
-            max_delay=30.0,
-            http_status_codes=RETRY_STATUS_CODES,
-        ),
-    )
-
 
 def get_client():
-    global _client
-    if _client is None:
-        load_dotenv()
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError(
-                "GEMINI_API_KEY is not set. Copy .env.example to .env and paste your own key."
-            )
-        from google import genai
+    load_dotenv()
+    from app.vlm_pipeline.pipeline import get_gemini_client
 
-        _client = genai.Client(api_key=api_key, http_options=http_options())
-    return _client
+    return get_gemini_client()
 
 
 def get_model() -> str:
-    return os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
+    load_dotenv()
+    from app.vlm_pipeline.pipeline import DEFAULT_MODELS, get_provider
+    from app.vlm_pipeline.pipeline import get_model as get_vlm_model
+
+    if get_provider() == "gemini":
+        return get_vlm_model("gemini")
+    return DEFAULT_MODELS["gemini"]
 
 
-def call_llm(prompt: str) -> str:
+def generate(prompt: str, model: str) -> tuple[str, int, int]:
     from google.genai import types
 
     response = get_client().models.generate_content(
-        model=get_model(),
+        model=model,
         contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0,
-            response_mime_type="application/json",
-        ),
+        config=types.GenerateContentConfig(temperature=0),
     )
-    return response.text or ""
+    usage = getattr(response, "usage_metadata", None)
+    input_tokens = (usage.prompt_token_count or 0) if usage else 0
+    output_tokens = 0
+    if usage:
+        output_tokens = (usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0)
+    return response.text or "", input_tokens, output_tokens
+
+
+class GeminiLLM:
+    def __init__(self, model: Optional[str] = None):
+        self.model = model or get_model()
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+
+    def __call__(self, prompt: str) -> str:
+        self.calls += 1
+        text, input_tokens, output_tokens = generate(prompt, self.model)
+        self.input_tokens += input_tokens
+        self.output_tokens += output_tokens
+        return text
+
+
+def call_llm(prompt: str) -> str:
+    return generate(prompt, get_model())[0]
