@@ -129,6 +129,30 @@ def run_ocr_pipeline(image_bytes: bytes, llm: Optional[Callable[[str], str]] = N
     return result.receipt or Receipt()
 
 
+def run_ocr_pipeline_detailed(image_bytes: bytes, llm: Optional[Callable[[str], str]] = None) -> dict:
+    """Arayüz (7) için: fiş bilgileri + OCR metni + LLM deneme sayısı.
+
+    Dönen sözlük:
+        receipt  -> fiş alanları (Receipt.model_dump)
+        ocr_text -> OCR'ın okuduğu düz metin
+        attempts -> LLM'in kaç denemede geçerli JSON verdiği (LLM bağlı değilse 0)
+        error    -> son deneme hatası varsa mesajı, yoksa None
+    """
+    text = ocr_text(image_bytes)
+    if llm is None:
+        # TODO (4): LLM bağlanınca attempts gerçek değeri gösterecek
+        return {"receipt": Receipt().model_dump(mode="json"), "ocr_text": text,
+                "attempts": 0, "error": None}
+    from app.extraction.retry import extract_from_ocr_text
+    result = extract_from_ocr_text(text, llm)
+    return {
+        "receipt": (result.receipt or Receipt()).model_dump(mode="json"),
+        "ocr_text": text,
+        "attempts": result.attempts,
+        "error": result.error,
+    }
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Kullanım: python -m app.ocr_pipeline.pipeline fis.jpg")
