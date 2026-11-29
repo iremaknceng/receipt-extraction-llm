@@ -8,6 +8,7 @@ Tek başına deneme:
 """
 import re
 import sys
+import time
 from typing import Callable, Optional
 
 import cv2
@@ -119,37 +120,69 @@ def satirlara_diz(sonuclar):
     return "\n".join("  ".join(t for _, t in sorted(s)) for s in satirlar)
 
 
-def run_ocr_pipeline(image_bytes: bytes, llm: Optional[Callable[[str], str]] = None) -> Receipt:
-    text = ocr_text(image_bytes)  # (2) bitti
-    if llm is None:
-        # TODO (4): LLM çağıran fonksiyonu (prompt -> cevap metni) buraya bağla
-        return Receipt()
-    from app.extraction.retry import extract_from_ocr_text
-    result = extract_from_ocr_text(text, llm)
-    return result.receipt or Receipt()
+def run_ocr_pipeline(
+    image_bytes: bytes,
+    llm: Optional[Callable[[str], str]] = None,
+    question: Optional[str] = None,
+) -> Receipt:
+    details = run_ocr_pipeline_detailed(image_bytes, llm=llm, question=question)
+    if details["error"]:
+        print(f"[ocr] {details['error']}", file=sys.stderr)
+    return Receipt.model_validate(details["receipt"])
 
 
-def run_ocr_pipeline_detailed(image_bytes: bytes, llm: Optional[Callable[[str], str]] = None) -> dict:
-    """Arayüz (7) için: fiş bilgileri + OCR metni + LLM deneme sayısı.
+def run_ocr_pipeline_detailed(
+    image_bytes: bytes,
+    llm: Optional[Callable[[str], str]] = None,
+    question: Optional[str] = None,
+) -> dict:
+    """Arayüz (7) ve benchmark (8) için: fiş bilgileri + OCR metni + deneme, süre, token.
 
-    Dönen sözlük:
-        receipt  -> fiş alanları (Receipt.model_dump)
-        ocr_text -> OCR'ın okuduğu düz metin
-        attempts -> LLM'in kaç denemede geçerli JSON verdiği (LLM bağlı değilse 0)
-        error    -> son deneme hatası varsa mesajı, yoksa None
+    question: kullanıcının fişe dair sorusu (örn. "Toplam ne kadar?"), LLM'e iletilir.
+
+    Dönen sözlük (VLM pipeline'ı ile aynı alanlar + ocr_text, ocr_latency_s):
+        receipt       -> fiş alanları (Receipt.model_dump)
+        ocr_text      -> OCR'ın okuduğu düz metin
+        attempts      -> LLM'in kaç denemede geçerli JSON verdiği
+        error         -> son hata mesajı, yoksa None
+        model         -> kullanılan model, örn. "gemini/gemini-3.5-flash"
+        latency_s     -> toplam süre (OCR + LLM, yeniden denemeler dahil)
+        ocr_latency_s -> sadece OCR süresi
+        input_tokens  -> tüm denemelerdeki prompt token'ları
+        output_tokens -> tüm denemelerdeki cevap token'ları
     """
-    text = ocr_text(image_bytes)
-    if llm is None:
-        # TODO (4): LLM bağlanınca attempts gerçek değeri gösterecek
-        return {"receipt": Receipt().model_dump(mode="json"), "ocr_text": text,
-                "attempts": 0, "error": None}
+    from app.extraction.llm_client import GeminiLLM
     from app.extraction.retry import extract_from_ocr_text
-    result = extract_from_ocr_text(text, llm)
+
+    start = time.perf_counter()
+    if llm is None:
+        llm = GeminiLLM()
+    text = ""
+    ocr_latency = 0.0
+    receipt = Receipt()
+    attempts = 0
+    error = None
+    try:
+        text = ocr_text(image_bytes)
+        ocr_latency = time.perf_counter() - start
+        result = extract_from_ocr_text(text, llm, question=question)
+        receipt = result.receipt or Receipt()
+        attempts = result.attempts
+        error = result.error
+    except Exception as exc:
+        attempts = getattr(llm, "calls", 0)
+        error = f"{type(exc).__name__}: {exc}"
+    model = getattr(llm, "model", None)
     return {
-        "receipt": (result.receipt or Receipt()).model_dump(mode="json"),
+        "receipt": receipt.model_dump(mode="json"),
         "ocr_text": text,
-        "attempts": result.attempts,
-        "error": result.error,
+        "attempts": attempts,
+        "error": error,
+        "model": f"gemini/{model}" if model else "custom",
+        "latency_s": round(time.perf_counter() - start, 3),
+        "ocr_latency_s": round(ocr_latency, 3),
+        "input_tokens": getattr(llm, "input_tokens", 0),
+        "output_tokens": getattr(llm, "output_tokens", 0),
     }
 
 
