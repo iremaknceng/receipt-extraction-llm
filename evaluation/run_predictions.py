@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -67,6 +68,8 @@ def main(argv=None) -> None:
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--resume", action="store_true",
                     help="keep successful receipts in the output file, re-run missing and failed ones")
+    ap.add_argument("--delay", type=float, default=0.0,
+                    help="seconds to wait between receipts (free tier: 15 requests/minute -> use 5)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N receipts (quick test)")
     args = ap.parse_args(argv)
 
@@ -92,6 +95,7 @@ def main(argv=None) -> None:
             row = {"id": g["id"], "error": f"{type(e).__name__}: {e}"}
         rows[g["id"]] = row
         save(out, golds, rows)  # saved after every receipt, so nothing is lost
+        time.sleep(args.delay)  # outside the timed pipeline call, latency is not affected
         print(f"[{i}/{len(golds)}] {g['id']} {row.get('latency_s', '')}s {row.get('error') or 'ok'}",
               file=sys.stderr)
 

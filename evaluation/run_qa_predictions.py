@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -28,6 +29,8 @@ def main(argv=None) -> None:
     ap.add_argument("--method", required=True, choices=["ocr", "vlm"])
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--delay", type=float, default=0.0,
+                    help="seconds to wait between receipts (free tier: 15 requests/minute -> use 5)")
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args(argv)
 
@@ -56,6 +59,7 @@ def main(argv=None) -> None:
                 if qq["qid"] in rows:
                     f.write(json.dumps(rows[qq["qid"]], ensure_ascii=False) + "\n")
         out.with_suffix(".tmp").replace(out)
+        time.sleep(args.delay)
         print(f"[{i}/{len(questions)}] {q['qid']} {row.get('error') or 'ok'}", file=sys.stderr)
 
     failed = [r["qid"] for r in rows.values() if r.get("error")]
