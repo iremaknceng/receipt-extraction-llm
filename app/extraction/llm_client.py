@@ -5,8 +5,25 @@ import os
 from dotenv import load_dotenv
 
 DEFAULT_MODEL = "gemini-3.8-flash"
+TIMEOUT_MS = 60_000
+RETRY_ATTEMPTS = 4
+RETRY_STATUS_CODES = [408, 429, 500, 502, 503, 504]
 
 _client = None
+
+
+def http_options():
+    from google.genai import types
+
+    return types.HttpOptions(
+        timeout=TIMEOUT_MS,
+        retry_options=types.HttpRetryOptions(
+            attempts=RETRY_ATTEMPTS,
+            initial_delay=2.0,
+            max_delay=30.0,
+            http_status_codes=RETRY_STATUS_CODES,
+        ),
+    )
 
 
 def get_client():
@@ -20,7 +37,7 @@ def get_client():
             )
         from google import genai
 
-        _client = genai.Client(api_key=api_key)
+        _client = genai.Client(api_key=api_key, http_options=http_options())
     return _client
 
 

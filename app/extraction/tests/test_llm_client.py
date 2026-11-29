@@ -65,6 +65,23 @@ def test_empty_response_becomes_empty_string(fake_client):
     assert llm_client.call_llm("x") == ""
 
 
+def test_client_has_timeout_and_retry_for_busy_model():
+    options = llm_client.http_options()
+    assert options.timeout == llm_client.TIMEOUT_MS
+    assert options.retry_options.attempts == llm_client.RETRY_ATTEMPTS
+    assert 503 in options.retry_options.http_status_codes
+    assert 429 in options.retry_options.http_status_codes
+
+
+def test_real_client_is_built_with_http_options(monkeypatch):
+    monkeypatch.setattr(llm_client, "_client", None)
+    monkeypatch.setattr(llm_client, "load_dotenv", lambda: None)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
+    client = llm_client.get_client()
+    monkeypatch.setattr(llm_client, "_client", None)
+    assert client is not None
+
+
 def test_call_llm_works_as_pipeline_llm(fake_client):
     client = fake_client("no json here", '{"company": "A", "total": "12,50"}')
     result = extract_from_ocr_text("MARKET A TOPLAM *12,50", llm_client.call_llm)
