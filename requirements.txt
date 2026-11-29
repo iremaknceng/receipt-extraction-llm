@@ -19,9 +19,9 @@ opencv-python
 # google-genai
 # openai
 
-# --- UI (7): pick one ---
-# gradio
-# streamlit
+# --- UI (7) ---
+gradio
+requests
 
 # --- Evaluation / benchmark (6, 8) ---
 # pandas

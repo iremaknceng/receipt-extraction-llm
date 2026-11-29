@@ -1,0 +1,198 @@
+/* Styles for the HTML produced by ui/render.py. Owner: (7)
+
+   Idea: the results are printed like a thermal receipt (monospace values, dashed rules,
+   a torn zigzag edge, dotted "total" lines). Everything around it stays quiet.
+   OCR + LLM is blue, VLM is violet, everywhere they appear. Works in light and dark mode. */
+
+.gradio-container {
+  --rx-ink: #1c2230;
+  --rx-muted: #667085;
+  --rx-paper: #ffffff;
+  --rx-rule: #c9ced6;
+  --rx-ocr: #2f5bd3;
+  --rx-vlm: #9a3bb3;
+  --rx-good: #157a3d;
+  --rx-good-bg: rgba(21, 122, 61, .08);
+  --rx-good-edge: transparent;
+  --rx-bad: #c2262e;
+  --rx-bad-bg: rgba(194, 38, 46, .07);
+  --rx-bad-edge: transparent;
+  --rx-mono: "IBM Plex Mono", ui-monospace, monospace;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+}
+.dark .gradio-container {
+  --rx-ink: #e6e9ef;
+  --rx-muted: #98a2b3;
+  --rx-paper: #171d28;
+  --rx-rule: #3a4354;
+  --rx-ocr: #7d9cf0;
+  --rx-vlm: #d38ae6;
+  --rx-good: #4cc38a;
+  --rx-good-bg: rgba(76, 195, 138, .17);
+  --rx-good-edge: rgba(76, 195, 138, .55);
+  --rx-bad: #f07178;
+  --rx-bad-bg: rgba(240, 113, 120, .16);
+  --rx-bad-edge: rgba(240, 113, 120, .55);
+}
+footer { display: none !important; }
+
+/* ---------- header ---------- */
+.rx-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap; padding: 12px 2px 6px;
+}
+.rx-brand { display: flex; gap: 16px; align-items: flex-start; }
+.rx-logo {          /* a tiny receipt: the page's one recurring motif */
+  flex: none; width: 32px; height: 42px; margin-top: 2px;
+  background:
+    linear-gradient(var(--rx-ink), var(--rx-ink)) 7px 9px / 18px 2px no-repeat,
+    linear-gradient(var(--rx-rule), var(--rx-rule)) 7px 16px / 12px 2px no-repeat,
+    linear-gradient(var(--rx-rule), var(--rx-rule)) 7px 22px / 16px 2px no-repeat,
+    linear-gradient(var(--rx-ink), var(--rx-ink)) 7px 30px / 18px 2px no-repeat,
+    var(--rx-paper);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 83.3% 90%, 66.6% 100%, 50% 90%,
+                     33.3% 100%, 16.6% 90%, 0 100%);
+  filter: drop-shadow(0 1px 1px rgba(16, 24, 40, .18));
+}
+.rx-header h1 {
+  margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 600;
+  letter-spacing: -0.015em; color: var(--rx-ink);
+}
+.rx-header p { margin: 6px 0 0; max-width: 62ch; color: var(--rx-muted); line-height: 1.5; }
+.rx-pill { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--rx-muted); padding-top: 6px; }
+.rx-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--rx-muted); }
+.rx-pill.on i { background: var(--rx-good); box-shadow: 0 0 0 3px var(--rx-good-bg); }
+.rx-pill.off { color: var(--rx-bad); }
+.rx-pill.off i { background: var(--rx-bad); }
+.rx-pill code { font-family: var(--rx-mono); font-size: .8rem; }
+
+/* ---------- receipt paper ---------- */
+.rx-paper {
+  position: relative; background: var(--rx-paper); color: var(--rx-ink);
+  padding: 18px 20px 22px; margin-bottom: 14px;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 1px 1px rgba(16, 24, 40, .10)) drop-shadow(0 4px 10px rgba(16, 24, 40, .06));
+}
+.rx-paper::after {  /* torn zigzag edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+  background:
+    linear-gradient(135deg, var(--rx-paper) 5.66px, transparent 0) 0 0 / 16px 8px repeat-x,
+    linear-gradient(-135deg, var(--rx-paper) 5.66px, transparent 0) 0 0 / 16px 8px repeat-x;
+}
+.rx-paper-title {
+  font-family: var(--rx-mono); font-size: .8rem; letter-spacing: .12em; text-align: center;
+  color: var(--rx-muted); padding-bottom: 12px; margin-bottom: 4px;
+  border-bottom: 1.5px dashed var(--rx-rule);
+}
+
+/* empty state: a blank receipt */
+.rx-blank { text-align: center; padding-bottom: 28px; }
+.rx-blank-lines { display: grid; gap: 12px; padding: 22px 12% 18px; }
+.rx-blank-line { height: 8px; border-radius: 4px; background: var(--rx-rule); opacity: .45; }
+.rx-blank-line:nth-child(2n) { width: 70%; }
+.rx-blank-line:nth-child(3n) { width: 55%; margin-left: auto; }
+.rx-blank p { margin: 4px 0 0; color: var(--rx-muted); line-height: 1.55; }
+.rx-blank b { color: var(--rx-ink); font-weight: 600; }
+
+/* ---------- comparison table on the receipt ---------- */
+.rx-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92rem; }
+.rx-table th, .rx-table td {
+  padding: 11px 10px; text-align: left; vertical-align: top;
+  border-bottom: 1px dashed var(--rx-rule);
+}
+.rx-table tbody tr:last-child > * { border-bottom: 1.5px dashed var(--rx-rule); }
+.rx-table thead th { font-size: .8rem; font-weight: 500; color: var(--rx-muted); border-bottom: none; padding-top: 10px; }
+.rx-table thead th:first-child { width: 88px; }
+.rx-table tbody th { font-weight: 500; color: var(--rx-muted); }
+.rx-table td { font-family: var(--rx-mono); font-size: .86rem; line-height: 1.45; }
+.rx-table td.none .rx-val { color: var(--rx-muted); }
+.rx-table td.ok  { background: var(--rx-good-bg); box-shadow: inset 2px 0 0 var(--rx-good-edge); }
+.rx-table td.bad { background: var(--rx-bad-bg);  box-shadow: inset 2px 0 0 var(--rx-bad-edge); }
+.rx-table td.rx-gold { color: var(--rx-muted); }
+.rx-val { word-break: break-word; }
+.rx-mark { margin-left: 8px; font-family: inherit; font-weight: 600; white-space: nowrap; }
+td.ok .rx-mark  { color: var(--rx-good); }
+td.bad .rx-mark { color: var(--rx-bad); }
+.rx-center { text-align: center !important; width: 64px; }
+.rx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.rx-dot.m-ocr_llm { background: var(--rx-ocr); }
+.rx-dot.m-vlm     { background: var(--rx-vlm); }
+
+/* receipt "total" lines: label ......... value */
+.rx-summary { padding-top: 12px; display: grid; gap: 6px; font-family: var(--rx-mono); font-size: .86rem; }
+.rx-line { display: flex; align-items: baseline; gap: 8px; }
+.rx-line i { flex: 1; border-bottom: 2px dotted var(--rx-rule); transform: translateY(-3px); }
+.rx-line b { font-weight: 600; }
+.rx-caption { font-size: .82rem; color: var(--rx-muted); margin: 18px 2px 0; line-height: 1.5; max-width: 80ch; }
+.rx-caption code { font-family: var(--rx-mono); font-size: .78rem; }
+
+/* ---------- method cards ---------- */
+.rx-cards { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 18px; }
+.rx-cards.cols-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .rx-cards.cols-2 { grid-template-columns: 1fr; } }
+
+.rx-card {
+  background: var(--block-background-fill); color: var(--rx-ink);
+  border: 1px solid var(--border-color-primary); border-left: 4px solid var(--rx-muted);
+  border-radius: 6px; padding: 14px 16px 16px;
+}
+.rx-card.m-ocr_llm { border-left-color: var(--rx-ocr); }
+.rx-card.m-vlm     { border-left-color: var(--rx-vlm); }
+.rx-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.rx-card h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.rx-card-head p { margin: 2px 0 0; font-size: .82rem; color: var(--rx-muted); line-height: 1.4; }
+
+.rx-status { font-size: .8rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; color: var(--rx-muted); }
+.rx-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.rx-status.ok      { color: var(--rx-good); }
+.rx-status.partial { color: #b26a00; }
+.rx-status.error   { color: var(--rx-bad); }
+
+.rx-timing { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.rx-seconds { font-family: var(--rx-mono); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.rx-faster { font-size: .75rem; font-weight: 600; color: var(--rx-good); }
+.rx-bar { flex: 1; height: 4px; border-radius: 2px; background: var(--border-color-primary); overflow: hidden; }
+.rx-bar span { display: block; height: 100%; background: var(--rx-muted); }
+.m-ocr_llm .rx-bar span { background: var(--rx-ocr); }
+.m-vlm .rx-bar span     { background: var(--rx-vlm); }
+
+.rx-answer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rx-rule); }
+.rx-q { font-size: .82rem; color: var(--rx-muted); }
+.rx-a { font-size: 1.3rem; font-weight: 600; margin-top: 4px; font-family: var(--rx-mono); letter-spacing: -0.01em; }
+.rx-a.rx-none { font-family: inherit; font-size: .95rem; font-weight: 400; color: var(--rx-muted); }
+.rx-evidence { font-size: .82rem; color: var(--rx-muted); margin-top: 6px; }
+.rx-error-msg { margin: 12px 0 0; font-size: .88rem; color: var(--rx-bad); line-height: 1.45; }
+.rx-muted { margin: 12px 0 0; font-size: .88rem; color: var(--rx-muted); }
+
+/* ---------- error banner ---------- */
+.rx-banner {
+  display: grid; gap: 4px; padding: 14px 16px; border-radius: 6px; color: var(--rx-ink);
+  background: var(--rx-bad-bg); border-left: 4px solid var(--rx-bad);
+}
+
+/* ---------- input panel ---------- */
+#rx-suggestions { flex-wrap: wrap !important; gap: 6px !important; }
+#rx-suggestions button {
+  flex: 0 0 auto !important; width: auto !important; font-size: .82rem !important;
+  border-radius: 999px !important; padding: 4px 12px !important;
+}
+#rx-run { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Gradio's own HTML styles draw solid borders around every table cell; the receipt
+   only wants its dashed horizontal rules. Higher specificity + !important wins. */
+.gradio-container .rx-paper table.rx-table,
+.gradio-container .rx-paper table.rx-table th,
+.gradio-container .rx-paper table.rx-table td {
+  border-top: none !important; border-left: none !important; border-right: none !important;
+}
+.gradio-container .rx-paper table.rx-table { border-bottom: none !important; margin: 0 !important; }
+.gradio-container .rx-paper table.rx-table th,
+.gradio-container .rx-paper table.rx-table td { border-bottom: 1px dashed var(--rx-rule) !important; }
+.gradio-container .rx-paper table.rx-table thead th { border-bottom: none !important; background: transparent !important; }
+.gradio-container .rx-paper table.rx-table tbody tr:last-child > * { border-bottom: 1.5px dashed var(--rx-rule) !important; }
+.gradio-container .rx-paper table.rx-table tr { background: transparent !important; }
+.gradio-container .rx-paper table.rx-table td.ok  { background: var(--rx-good-bg) !important; }
+.gradio-container .rx-paper table.rx-table td.bad { background: var(--rx-bad-bg) !important; }
