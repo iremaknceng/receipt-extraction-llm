@@ -1,0 +1,24 @@
+{"qid": "Q01", "receipt_id": "TR002", "question": "Bu fişte KDV tutarı ne kadar?", "answer_type": "number", "answer": 77.27, "accepted": [77.27], "evidence": "TOPKDV *77,27"}
+{"qid": "Q02", "receipt_id": "TR002", "question": "Ödeme nakit mi yapılmış, kartla mı?", "answer_type": "text", "answer": "nakit", "accepted": ["nakit", "cash"], "evidence": "NAKİT *850,00"}
+{"qid": "Q03", "receipt_id": "TR003", "question": "Bu fişte toplam KDV ne kadar?", "answer_type": "number", "answer": 45.45, "accepted": [45.45], "evidence": "TOPKDV *45,45"}
+{"qid": "Q04", "receipt_id": "TR003", "question": "Kartla yapılan ödeme hangi bankadan geçmiş?", "answer_type": "text", "answer": "İş Bankası", "accepted": ["İş Bankası", "IS BANKASI", "İşbankası"], "evidence": "IS BANKASI"}
+{"qid": "Q05", "receipt_id": "TR005", "question": "Fiş saat kaçta kesilmiş?", "answer_type": "text", "answer": "18:34", "accepted": ["18:34", "18:34:59"], "evidence": "SAAT : 18:34:59"}
+{"qid": "Q06", "receipt_id": "TR007", "question": "Satılan ürünün KDV oranı yüzde kaç?", "answer_type": "number", "answer": 20, "accepted": [20], "evidence": "BİJUTERİ %20"}
+{"qid": "Q07", "receipt_id": "TR010", "question": "Fiş numarası nedir?", "answer_type": "text", "answer": "0035", "accepted": ["0035", "35"], "evidence": "FİŞ NO: 0035"}
+{"qid": "Q08", "receipt_id": "TR010", "question": "Ödeme hangi yöntemle yapılmış?", "answer_type": "text", "answer": "kredi kartı", "accepted": ["kredi kartı", "kart", "credit card"], "evidence": "Kredi Kartı *275,00"}
+{"qid": "Q09", "receipt_id": "TR012", "question": "Ödeme hangi bankanın kartıyla yapılmış?", "answer_type": "text", "answer": "TEB", "accepted": ["TEB", "Türk Ekonomi Bankası"], "evidence": "TEB / TÜRK EKONOMİ BANKASI A.Ş."}
+{"qid": "Q10", "receipt_id": "TR014", "question": "Sütaş yoğurdun fiyatı ne kadar?", "answer_type": "number", "answer": 149.95, "accepted": [149.95], "evidence": "SUTAS YOGLRT 2000 GR *149,95"}
+{"qid": "Q11", "receipt_id": "TR014", "question": "Fişte kaç farklı ürün var?", "answer_type": "number", "answer": 3, "accepted": [3], "evidence": "3 ürün satırı"}
+{"qid": "Q12", "receipt_id": "TR015", "question": "Bu fişte KDV tutarı ne kadar?", "answer_type": "number", "answer": 0.99, "accepted": [0.99], "evidence": "KDV *0,99"}
+{"qid": "Q13", "receipt_id": "TR016", "question": "KDV hariç tutar ne kadar?", "answer_type": "number", "answer": 2707.5, "accepted": [2707.5], "evidence": "Mal Hizmet Toplam Tutarı TRY2.707,50 (ödenecek tutar değil)"}
+{"qid": "Q14", "receipt_id": "TR017", "question": "Bu fişte KDV tutarı ne kadar?", "answer_type": "number", "answer": 198.22, "accepted": [198.22], "evidence": "TOPKDV *198,22"}
+{"qid": "Q15", "receipt_id": "TR018", "question": "Bu fişte KDV ne kadar?", "answer_type": "number", "answer": 15.84, "accepted": [15.84], "evidence": "TOPKDV *15,84"}
+{"qid": "Q16", "receipt_id": "TR018", "question": "Profiterol kaç TL?", "answer_type": "number", "answer": 179.9, "accepted": [179.9], "evidence": "T. Profiterol (500 GR) *179,90"}
+{"qid": "Q17", "receipt_id": "TR020", "question": "Alışveriş poşeti kaç TL?", "answer_type": "number", "answer": 1.0, "accepted": [1.0], "evidence": "ALIŞVERİŞ POŞETİ 43 *1,00"}
+{"qid": "Q18", "receipt_id": "TR020", "question": "Fişteki indirim tutarı ne kadar?", "answer_type": "number", "answer": 104.0, "accepted": [104.0, -104.0], "evidence": "501LNESQUIK1KG195TL *104,00- (eksi işaretli de kabul)"}
+{"qid": "Q19", "receipt_id": "TR021", "question": "Latte kaç TL?", "answer_type": "number", "answer": 200.0, "accepted": [200.0], "evidence": "Latte *200,00"}
+{"qid": "Q20", "receipt_id": "TR021", "question": "Fiş saat kaçta kesilmiş?", "answer_type": "text", "answer": "21:41", "accepted": ["21:41"], "evidence": "SAAT: 21:41"}
+{"qid": "Q21", "receipt_id": "TR002", "question": "Garsonun adı ne?", "answer_type": "none", "answer": null, "accepted": [], "evidence": "fişte garson bilgisi yok"}
+{"qid": "Q22", "receipt_id": "TR014", "question": "Ne kadar bahşiş bırakılmış?", "answer_type": "none", "answer": null, "accepted": [], "evidence": "fişte bahşiş yok"}
+{"qid": "Q23", "receipt_id": "TR017", "question": "Müşterinin adı ne?", "answer_type": "none", "answer": null, "accepted": [], "evidence": "fişte müşteri adı yok"}
+{"qid": "Q24", "receipt_id": "TR019", "question": "Ödeme hangi kartla yapılmış?", "answer_type": "none", "answer": null, "accepted": [], "evidence": "fotoğrafta ödeme kısmı görünmüyor (fiş TOPLAM satırında bitiyor)"}
