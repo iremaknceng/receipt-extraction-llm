@@ -137,6 +137,20 @@ def test_call_gemini_without_usage_metadata(monkeypatch):
     assert pipeline.call_gemini(JPEG, "image/jpeg", "prompt", "m") == (VALID_JSON, 0, 0)
 
 
+def test_client_has_timeout_and_retries(monkeypatch):
+    """The Gemini client must not wait forever on a slow or busy server."""
+    from google import genai
+
+    created = {}
+    monkeypatch.setattr(genai, "Client", lambda **kwargs: created.update(kwargs) or "client")
+    monkeypatch.setattr(pipeline, "_gemini_client", None)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+
+    assert pipeline.get_gemini_client() == "client"
+    assert created["http_options"].timeout == pipeline.GEMINI_TIMEOUT_MS
+    assert created["http_options"].retry_options.attempts == pipeline.GEMINI_ATTEMPTS
+
+
 def test_missing_api_key(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(pipeline, "_gemini_client", None)

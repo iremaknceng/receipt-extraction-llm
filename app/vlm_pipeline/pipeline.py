@@ -53,16 +53,26 @@ def detect_mime_type(image_bytes: bytes) -> str:
 
 _gemini_client = None  # created once, on the first call
 
+GEMINI_TIMEOUT_MS = 90_000  # give up on one request after 90 s (default: wait forever)
+GEMINI_ATTEMPTS = 3  # the SDK retries busy errors (429, 503...) up to 3 attempts in total
+
 
 def get_gemini_client():
     global _gemini_client
     if _gemini_client is None:
         from google import genai  # imported here so the tests do not need a key
+        from google.genai import types
 
         api_key = os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is not set (put it in .env)")
-        _gemini_client = genai.Client(api_key=api_key)
+        _gemini_client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                timeout=GEMINI_TIMEOUT_MS,
+                retry_options=types.HttpRetryOptions(attempts=GEMINI_ATTEMPTS),
+            ),
+        )
     return _gemini_client
 
 
