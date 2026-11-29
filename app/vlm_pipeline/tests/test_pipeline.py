@@ -39,7 +39,7 @@ def test_valid_json(monkeypatch):
     assert details["receipt"]["total"] == 12.5
     assert details["attempts"] == 1
     assert details["error"] is None
-    assert details["model"] == "gemini/gemini-3.5-flash"
+    assert details["model"] == "gemini/gemini-3.5-flash-lite"
     assert details["input_tokens"] == 10 and details["output_tokens"] == 5
 
 
