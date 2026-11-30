@@ -52,7 +52,8 @@ def test_latency_matches_evaluation_results():
 
 @pytest.mark.parametrize("typed, expected", [
     ("06.11.2026", "2026-11-06"), ("6/11/2026", "2026-11-06"), ("2026-11-06", "2026-11-06"),
-    ("31.02.2026", "31.02.2026"), ("dün", "dün"), ("", None),
+    ("31.02.2026", "31.02.2026"),
+    ("27/11/26", "2026-11-27"), ("27.11.26", "2026-11-27"), ("dün", "dün"), ("", None),
 ])
 def test_normalize_date(typed, expected):
     assert manual_entry.normalize_date(typed) == expected
@@ -131,3 +132,13 @@ def test_gain_report_from_stopwatch_csv(tmp_path):
 def test_gain_without_stopwatch_rows_explains_what_to_run(tmp_path):
     with pytest.raises(SystemExit, match="manual_entry --mode manual"):
         gain.build(gain.load_timing(tmp_path / "missing.csv"), None, "TRY", 0.30, 2.50)
+
+
+def test_rescore_uses_current_rules_and_keeps_typed_values():
+    gold = {"id": "X1", "company": "A", "address": "B", "date": "2026-11-27", "total": "230.00"}
+    row = {"id": "X1", "company": "A", "address": "B", "date": "27/11/26", "total": "230.00",
+           "company_correct": "1", "address_correct": "1", "date_correct": "0", "total_correct": "1",
+           "all_correct": "0", "seconds": "70"}
+    out = gain.rescore([row], {"X1": gold})[0]
+    assert out["date_correct"] == "1" and out["all_correct"] == "1"
+    assert out["date"] == "27/11/26" and out["seconds"] == "70"

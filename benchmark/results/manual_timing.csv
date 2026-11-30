@@ -1,0 +1,18 @@
+participant,mode,id,seconds,company,address,date,total,fields_changed,chars_typed,company_correct,address_correct,date_correct,total_correct,all_correct,timestamp
+8,manual,TR012,73.96,gazi eczanesi,kayışdağı cd. altınkaynak sk. no:4.a ataşehir/istanbul,27/11/26,230.00,,81,1,1,0,1,0,2026-12-01T01:34:02
+8,manual,TR016,106.1,pandora mücevherat a.s,kocatepe mahallesi şehir parkı cad. 12. sok. Eski gum 34045 istanbul,2026-08-10,3249.00,,108,1,1,1,1,1,2026-12-01T01:35:50
+8,manual,TR010,63.39,coffee nuri,cevizlik mh. mor sümbül sk. no:24/b bakırköy/istanbul,2026-11-21,275.00,,80,1,1,1,1,1,2026-12-01T01:36:55
+8,manual,TR011,102.83,bim birleşik mağazaları a.ş.,içerenköy mah. küçükbakkalöy yolu cad. no:47 a ataşehir/istanbul,2026-11-27,1637.96,,110,1,1,1,0,0,2026-12-01T01:38:39
+8,manual,TR021,102.25,arel grup kafe restoran ve reklam ticaret ltd şti,hicret mah. ulubat hasan cad. no:2/58 arnavutköy/istanbul,2026-11-05,370.00,,122,1,1,1,1,1,2026-12-01T01:40:34
+8,manual,TR020,64.25,şok marketler tic.a.ş,mavigöl mh hesap sk no 16 arnavutköy istanbul,2026-10-11,429.90,,82,1,1,1,1,1,2026-12-01T01:41:41
+8,manual,TR019,94.82,starbucks coffee,kemerburgaz kahvealtı mevkii göktürk köyü ist cd no:12 sinasos avm mğz no:g-1 eyüp/ist,2026-10-26,265.00,,118,1,1,1,1,1,2026-12-01T01:43:17
+8,manual,TR015,79.46,kayışdağı ekmek fırını,küçükbakkalköy mah. fevsizpaşa cad. no:44/a ataşehir istanbul,2026-11-23,100.00,,99,1,1,1,1,1,2026-12-01T01:44:38
+8,manual,TR014,77.78,özkuruşlar gıda san. ve tic.a.ş,içerenköy mh. küçükbakkalköy cd. no:33/1 ataşehir/istanbul,2026-10-25,277.45,,105,1,1,1,1,1,2026-12-01T01:46:01
+8,manual,TR003,89.36,sok marketler t.a.ş,7102-sinanaga mah. nevşehirli ibrahim pasa cad. no:7 fatih/istanbul,2026-11-06,440.00,,102,1,1,1,1,1,2026-12-01T01:47:37
+8,review,TR005,37.15,H&M Hennes & Mauritz Tekstil LTD. ŞTI,Esentepe Mah. Büyükdere Cad. No:İstanbul Şişli 34394,2026-11-25,599.99,0,0,1,0,1,1,0,2026-12-01T01:49:13
+8,review,TR018,32.07,AKKAR AMB. ve PAK. TAR. HAY. GIDA SAN. TIC. LTD. STI,BOLLUCA MERKEZ MH. BATTALGAZI CD. NO:8 ARNAVUTKOY / ISTANBUL,2026-10-17,1600.17,0,0,0,1,1,1,0,2026-12-01T01:49:49
+8,review,TR023,19.46,AREL GRUP KAFE RESTORAN VE REKLAM TICARET LTD STI,HİCRET MAH. ULUBAT HASAN CAD. NO:2/58 ARNAVUTKÖY/İSTANBUL,2026-11-05,140.0,0,0,1,1,1,1,1,2026-12-01T01:50:09
+8,review,TR007,28.14,MY LIFE ACCESSORIES RİSA AKSESUAR BUJİTERİ KOZ.ÜRÜN TEKS.VE İNŞ.SAN.DIŞ TİC.LTD.ŞTİ,CEVİZLİK MH.FAHRİ KORUTÜRK CD. NO:38/1 BAKIRKÖY/İST.,2026-11-21,200.0,0,0,1,1,1,1,1,2026-12-01T01:50:39
+8,review,TR017,23.0,ELCA KOZMETİK LTD.ŞTİ.,ESENTEPE MH. BÜYÜKDERE CD. DİŞ KAPI NO 185 NO 376 ŞİŞLİ/İSTANBUL,2026-11-23,1189.3,0,0,1,1,1,1,1,2026-12-01T01:51:03
+8,review,TR002,17.7,ŞEF LEAP GIDA SANAYİ VE TİC. LİMİTED ŞİRKETİ,MERKEZ MAH. EYÜP SULTAN CAD. NO 26/B KAĞITHANE V.D.,2026-11-22,850.0,0,0,1,0,1,1,0,2026-12-01T01:51:22
+8,review,TR006,24.35,Cafe le Jardin NİSA ÖZKAYA,HASANPAŞA MH. DERİCİ ZEYNEL SK. NO:6/A KADIKÖY/İSTANBUL,2020-11-23,380.0,0,0,1,1,0,1,0,2026-12-01T01:51:47

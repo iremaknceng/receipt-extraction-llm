@@ -4,8 +4,7 @@ Report heading 6 (assignment R7). Written by Zuhal Çolak (8). Every number come
 latency and tokens from `evaluation/predictions/` (via `python -m benchmark.latency_cost`), human times from the stopwatch
 `python -m benchmark.manual_entry` (via `python -m benchmark.gain`). Generated tables: `benchmark/results/latency_cost.md`, `benchmark/results/gain.md`.
 
-> **Before submission:** the values marked ⟨…⟩ come from the stopwatch run. Copy them from
-> `benchmark/results/gain.md` after running the two stopwatch commands in `benchmark/README.md`. Do not estimate them.
+Stopwatch run: participant 8 (Zuhal Çolak), 2026-12-01. Raw rows: `benchmark/results/manual_timing.csv`.
 
 ## 6.1 Who gains what
 
@@ -48,33 +47,51 @@ A team member timed two tasks on the Turkish test receipts (photos with personal
 
 | Workflow (per receipt) | Time | Saved vs manual | Hours saved per 1,000 receipts | API cost per 1,000 receipts | All 4 fields correct |
 |---|---|---|---|---|---|
-| A. Manual entry (today) | ⟨A⟩ s | – | – | $0 | ⟨A acc⟩ |
-| B. VLM + human check (recommended) | ⟨B⟩ s | ⟨A−B⟩ s (⟨%⟩) | ⟨h⟩ h | $0.74 | ⟨B acc⟩ |
-| C. VLM only, no check | 2.0 s | ⟨A−C⟩ s | ⟨h⟩ h | $0.74 | 13/17 (76%) |
-| D. OCR+LLM only, no check | 4.5 s | ⟨A−D⟩ s | ⟨h⟩ h | $0.50 | 6/17 (35%) |
+| A. Manual entry (today) | 85.4 s | – | – | $0 | 9/10 (90%) |
+| B. VLM + human check (recommended) | 28.0 s | 57.4 s (67%) | 15.9 h | $0.74 | 3/7 (43%) |
+| C. VLM only, no check | 2.0 s | 83.4 s (98%) | 23.2 h | $0.74 | 13/17 (76%) |
+| D. OCR+LLM only, no check | 4.5 s | 80.9 s (95%) | 22.5 h | $0.50 | 6/17 (35%) |
 
-Source: `benchmark/results/gain.md` (copy the full table from there).
+Source: `benchmark/results/gain.md` (95% Wilson intervals are in that file).
 
 How each figure is calculated (the same text is printed under the generated table):
-- Time A = mean stopwatch time for manual entry, from opening the photo to confirming the last field.
-- Time B = mean VLM latency (2.02 s) + mean stopwatch time for checking and correcting the VLM result.
+- Time A = mean stopwatch time for manual entry, from opening the photo to confirming the last field (median 84.4 s).
+- Time B = mean VLM latency (2.02 s) + mean stopwatch time for checking the VLM result (25.98 s, median 24.4 s).
 - Saved = Time A − time of the workflow; saved % = saved / Time A × 100.
 - Hours saved per 1,000 receipts = saved seconds × 1,000 / 3,600.
 - "All 4 fields correct" is scored with the same rules as the evaluation (`evaluation/metrics.py`), on the values the
   person finally entered (A, B) or on the pipeline output (C, D).
-- Manual steps removed: in A the person types every character of the 4 fields (⟨chars A⟩ characters per receipt on
-  average); in B only the corrections (⟨chars B⟩ characters per receipt).
+- Manual steps removed: in A the person types every character of the 4 fields (101 characters per receipt on
+  average); in B the person typed no characters (no field was corrected).
 
-**Why we recommend B and not C.** Without a check, the VLM leaves at least one wrong field on 4 of 17 Turkish receipts
-(24%). For bookkeeping a wrong total or date is not acceptable, so the user should keep a short check. B keeps the
-accuracy of a person but removes the typing.
+**What the stopwatch shows.**
+- **Time:** checking the VLM result takes about a third of the time of typing (28.0 s vs 85.4 s): 57 seconds and all
+  typing saved per receipt, about 16 hours per 1,000 receipts.
+- **Accuracy of manual entry:** 9 of 10 receipts fully correct; the one error is a typing error in a total
+  (TR011: 1.637,96 typed, 1,637.95 on the receipt).
+- **Accuracy of the check:** the four rows are measured on different receipts, so compare B with the VLM alone on the
+  same 7 review receipts: also 3/7. By chance all 4 VLM errors of the Turkish test set fell into the review group
+  (TR002 and TR005 address, TR018 company, TR006 date with year 2020 instead of 2026), and the reviewer corrected
+  **none of them**. On the 10 manual-entry receipts the VLM alone was 10/10 correct.
+
+**What this means for the user.** The time gain is large and measured. The accuracy gain of a human check is not
+shown by our run: a quick look at already-filled fields tends to confirm them, and two of the missed errors are
+small differences inside long address and company strings. A wrong date or total is not acceptable for
+bookkeeping, so we still recommend a check (B rather than C), but a careful one: compare each field, above all date
+and total, with the photo. Possible improvements (not built): show the receipt line next to each field, and flag
+dates far from today (TR006).
+
+Correction during the analysis: the first gain run scored the date of TR012 as wrong, because the stopwatch tool did
+not read two-digit years ("27/11/26", as printed on the receipt). We fixed the parser and `gain.py` now scores the
+stored values again with the current rules. The typed values and times were not changed (`docs/ai_usage.md`).
 
 ## 6.4 Summary for the user
 
 - About 2 seconds and less than $0.001 per receipt for the extraction itself.
-- ⟨A−B⟩ seconds saved per receipt with a human check, ⟨h⟩ hours per 1,000 receipts.
-- The user types ⟨chars B⟩ instead of ⟨chars A⟩ characters per receipt.
+- 57 seconds saved per receipt with a human check (28.0 s instead of 85.4 s), about 16 hours per 1,000 receipts.
+- The user types 0 instead of 101 characters per receipt.
+- The check must be careful: in our run it did not catch any of the 4 VLM errors.
 
 Limitations of these figures: the stopwatch groups are small (10 and 7 receipts) and were timed by one team member, so
-the time figures are an estimate for these receipts, not a general law. The latency depends on the network and on the
+the time and accuracy figures are an estimate for these receipts, not a general law. The latency depends on the network and on the
 computer that runs EasyOCR (pipeline A); all latency figures come from the same evaluation runs.

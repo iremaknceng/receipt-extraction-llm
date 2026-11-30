@@ -31,6 +31,7 @@ from benchmark.common import (
     fmt, md_table, read_jsonl, stats,
 )
 from benchmark.latency_cost import summarize
+from benchmark import manual_entry
 from benchmark.manual_entry import TIMING_CSV, TURKISH
 from evaluation.metrics import FIELDS, compare_receipt, wilson_interval
 
@@ -57,6 +58,24 @@ def pipeline_accuracy(pred_path: Path) -> tuple[int, int]:
     return correct, len(golds)
 
 
+def rescore(rows: list[dict], golds: dict[str, dict]) -> list[dict]:
+    """Scores the stored values again with the current rules (the typed values and times are never changed).
+
+    The CSV keeps the score computed during the run; scoring again here means a fix in the parsing rules
+    (e.g. two-digit years) applies to every row in the same way.
+    """
+    out = []
+    for r in rows:
+        g = golds.get(r["id"])
+        if g is None:
+            out.append(r)
+            continue
+        values = {f: manual_entry.normalize_entry(f, r.get(f) or "") for f in FIELDS}
+        ok = compare_receipt(g, values)
+        out.append({**r, **{f"{f}_correct": str(int(ok[f])) for f in FIELDS}, "all_correct": str(int(all(ok.values())))})
+    return out
+
+
 def human_summary(rows: list[dict]) -> Optional[dict]:
     if not rows:
         return None
@@ -79,8 +98,9 @@ def pct(a: int, n: int) -> str:
 
 def build(timing: dict[str, list[dict]], hourly_wage: Optional[float], currency: str,
           input_price: float, output_price: float) -> str:
-    manual = human_summary(timing.get("manual", []))
-    review = human_summary(timing.get("review", []))
+    golds = {g["id"]: g for g in read_jsonl(TURKISH / "labels.jsonl")}
+    manual = human_summary(rescore(timing.get("manual", []), golds))
+    review = human_summary(rescore(timing.get("review", []), golds))
     if manual is None or review is None:
         missing = [m for m, s in (("manual", manual), ("review", review)) if s is None]
         sys.exit(f"No stopwatch rows for: {', '.join(missing)}. Run first:\n"
@@ -91,6 +111,22 @@ def build(timing: dict[str, list[dict]], hourly_wage: Optional[float], currency:
     ocr = summarize(read_jsonl(PREDICTIONS / "ocr_turkish-test.jsonl"), input_price, output_price)
     vlm_ok, n_test = pipeline_accuracy(PREDICTIONS / "vlm_turkish-test.jsonl")
     ocr_ok, _ = pipeline_accuracy(PREDICTIONS / "ocr_turkish-test.jsonl")
+
+    # VLM alone on exactly the receipts of each stopwatch group: fair comparison with A and B,
+    # and how many VLM errors the reviewer caught.
+    vlm_preds = {r["id"]: r for r in read_jsonl(PREDICTIONS / "vlm_turkish-test.jsonl")}
+
+    def vlm_wrong(ids: list[str]) -> list[str]:
+        return [i for i in ids if i in golds and not (i in vlm_preds and not vlm_preds[i].get("error")
+                                                       and all(compare_receipt(golds[i], vlm_preds[i]).values()))]
+
+    review_rows = rescore(timing.get("review", []), golds)
+    manual_ids = [r["id"] for r in timing.get("manual", [])]
+    review_ids = [r["id"] for r in review_rows]
+    vlm_wrong_review = vlm_wrong(review_ids)
+    caught = [r["id"] for r in review_rows if r["id"] in vlm_wrong_review and r["all_correct"] == "1"]
+    vlm_ok_manual = len(manual_ids) - len(vlm_wrong(manual_ids))
+    vlm_ok_review = len(review_ids) - len(vlm_wrong_review)
 
     t_manual = manual["time"]["mean"]
     t_review = review["time"]["mean"]
@@ -145,6 +181,12 @@ def build(timing: dict[str, list[dict]], hourly_wage: Optional[float], currency:
              "evaluation/predictions/vlm_turkish-test.jsonl"],
             ["OCR+LLM latency per receipt", f"mean {fmt(t_ocr, 2)} s (n = {ocr['latency']['n']})",
              "evaluation/predictions/ocr_turkish-test.jsonl"],
+            ["VLM alone on the same receipts", f"manual group {pct(vlm_ok_manual, len(manual_ids))}; "
+             f"review group {pct(vlm_ok_review, len(review_ids))}",
+             "evaluation/predictions/vlm_turkish-test.jsonl, same rules as evaluation/"],
+            ["VLM errors caught in review", f"{len(caught)} of {len(vlm_wrong_review)} receipts with a wrong field"
+             + (f" (wrong: {', '.join(vlm_wrong_review)})" if vlm_wrong_review else ""),
+             "manual_timing.csv (review) vs evaluation/predictions/vlm_turkish-test.jsonl"],
             ["API cost per receipt", f"VLM ${cost_vlm:.6f}, OCR+LLM ${cost_ocr:.6f}",
              f"tokens x price; price ${input_price:.2f} / ${output_price:.2f} per 1M input / output tokens, "
              f"{PRICE_SOURCE}"],
@@ -155,12 +197,14 @@ def build(timing: dict[str, list[dict]], hourly_wage: Optional[float], currency:
         "- Time A = mean of the stopwatch times in `manual` mode (photo opened -> last field confirmed).",
         f"- Time B = mean VLM latency + mean stopwatch time in `review` mode = {fmt(t_vlm, 2)} + {fmt(t_review, 2)} "
         f"= {fmt(b_time, 2)} s.",
+        "- A, B and C/D use different receipt sets; compare B with \"VLM alone on the same receipts\" (review group) "
+        "to see what the human check added.",
         "- Time C / D = mean pipeline latency on the 17 Turkish test receipts (no person involved).",
         "- Saved vs A (s) = Time A - time of the workflow; Saved (%) = saved / Time A x 100.",
         "- Hours saved per 1,000 receipts = saved seconds x 1,000 / 3,600.",
         "- API cost per 1,000 receipts = mean (input tokens x input price + output tokens x output price) / 1,000,000 "
         "x 1,000. Manual entry has no API cost.",
-        "- All 4 fields correct: A and B are scored on the values the person finally entered, C and D on the pipeline "
+        "- All 4 fields correct: A and B are scored on the values the person finally entered (scored again from the CSV with the current rules), C and D on the pipeline "
         "output; all with the same rules as `evaluation/metrics.py` (rules v1.2). 95% Wilson interval, because the sets "
         "are small.",
         "- Characters typed = keystrokes the person needed for the 4 fields (A) or for corrections only (B): the manual "

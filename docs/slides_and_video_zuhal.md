@@ -1,8 +1,7 @@
 # Presentation and video – part of Zuhal Çolak (8)
 
 Content for the slides and the video narration that member 8 presents: literature, gain and value, AI usage.
-All numbers are from `evaluation/results/`, `benchmark/results/` and `docs/ai_usage.md`. ⟨…⟩ = copy from
-`benchmark/results/gain.md` after the stopwatch run.
+All numbers are from `evaluation/results/`, `benchmark/results/` and `docs/ai_usage.md`.
 
 ## Slide: Literature (8 verified sources)
 
@@ -26,8 +25,9 @@ Title: **What the user gains**
 
 - Extraction in **2.0 s** per receipt (VLM, Turkish receipts), **2× faster** than OCR+LLM (4.5 s).
 - **$0.74 per 1,000 receipts** (Gemini paid-tier price; OCR+LLM $0.50).
-- Manual entry **⟨A⟩ s** → app + check **⟨B⟩ s**: **⟨A−B⟩ s saved per receipt**, **⟨h⟩ hours per 1,000 receipts**.
-- Typing **⟨chars A⟩ → ⟨chars B⟩ characters** per receipt.
+- Manual entry **85 s** → app + check **28 s**: **57 s saved per receipt (67%)**, **about 16 hours per 1,000 receipts**.
+- Typing **101 → 0 characters** per receipt.
+- But: the check caught **0 of 4** VLM errors → check date and total carefully.
 - Small print: "Stopwatch on 17 Turkish test receipts (10 manual, 7 check); latency from our evaluation runs;
   calculation in the report, heading 6."
 
@@ -53,11 +53,11 @@ Footer: "Full table, one row per use: report heading 9 / `docs/ai_usage.md`. No 
 > image directly, like Donut. We compare both: OCR plus an LLM, and a vision-language model. Fine-tuning LayoutLM was
 > our third option, but it needs far more labelled data."
 
-**1:40–2:00 – Gain and value and conclusion** (about 45 words)
+**1:40–2:00 – Gain and value and conclusion** (about 60 words)
 
 > "The vision model returns a receipt in two seconds for less than one tenth of a cent, and gets all four fields right on
-> 87 of 100 SROIE receipts. Checking its answer takes ⟨B⟩ seconds instead of ⟨A⟩ seconds of typing: ⟨h⟩ hours saved
-> per thousand receipts."
+> 87 of 100 SROIE receipts. Checking its answer takes 28 seconds instead of 85 seconds of typing: about 16 hours saved
+> per thousand receipts. But our check missed all four wrong fields, so the user must check date and total carefully."
 
 Check before recording: Alternative Methods (heading 3) is written by members 2 and 3; keep the 0:15–0:30 sentence in
 line with their final table.

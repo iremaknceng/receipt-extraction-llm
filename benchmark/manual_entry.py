@@ -65,13 +65,18 @@ def assign_groups(receipts: list[dict], seed: int = SEED, n_manual: int = N_MANU
 
 
 def normalize_date(text: str) -> Optional[str]:
-    """06.11.2026 / 06/11/2026 / 06-11-2026 / 2026-11-06 -> 2026-11-06; anything else kept as typed."""
+    """06.11.2026 / 06/11/2026 / 06-11-2026 / 06/11/26 / 2026-11-06 -> 2026-11-06; anything else kept as typed.
+
+    A two-digit year (as printed on some Turkish receipts, e.g. "27/11/26") is read as 20yy.
+    """
     t = text.strip()
     if not t:
         return None
-    m = re.fullmatch(r"(\d{1,2})[./-](\d{1,2})[./-](\d{4})", t)
+    m = re.fullmatch(r"(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})", t)
     if m:
         d, mo, y = (int(x) for x in m.groups())
+        if len(m.group(3)) == 2:
+            y += 2000
     else:
         m = re.fullmatch(r"(\d{4})[./-](\d{1,2})[./-](\d{1,2})", t)
         if not m:
