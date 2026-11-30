@@ -64,7 +64,7 @@ _ORDER = {"trap": 0, "hard": 1, "normal": 2}
 
 
 def examples() -> list[str]:
-    """Image paths for gr.Examples: Turkish hard/trap cases first, then SROIE samples."""
+    """Image paths for the example gallery: Turkish trap and hard cases first, then SROIE samples."""
     turkish = sorted(
         (row for row in LABELS.values() if row["_source"].startswith("data/turkish")),
         key=lambda r: (_ORDER.get(r.get("difficulty"), 9), r["id"]),

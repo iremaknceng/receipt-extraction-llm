@@ -44,8 +44,7 @@ def analyze(image_path: str, question: Optional[str], mode: str) -> dict:
         raise ValueError(f"unknown mode: {mode}")
     url = BACKEND_URL + ENDPOINTS[mode]
     mime = mimetypes.guess_type(image_path)[0] or "application/octet-stream"
-    # The backend ignores form fields it does not know yet, so sending the
-    # question is safe even before the endpoint accepts it.
+    # The question is an optional form field; app/main.py passes it to both pipelines.
     data = {"question": question} if question else {}
 
     try:
