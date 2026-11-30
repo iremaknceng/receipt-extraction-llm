@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker></defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="40" y="54" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="bold" fill="#111827" text-anchor="start">Receipt Extraction with LLMs: Technical Architecture</text>
+<text x="40" y="92" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="start">Receipt photo (+ optional question) → structured JSON: company, date, address, total</text>
+<rect x="30" y="116" width="1410" height="944" rx="20" fill="#F8FAFC" stroke="#4B5563" stroke-width="2.5" stroke-dasharray="12 9"/>
+<text x="56" y="154" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#374151" text-anchor="start">User's computer (local)</text>
+<rect x="1470" y="116" width="420" height="944" rx="20" fill="#FFF3E6" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="12 9"/>
+<text x="1680" y="154" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#C2410C" text-anchor="middle">External service</text>
+<text x="1680" y="186" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#C2410C" text-anchor="middle">(Google Cloud)</text>
+<rect x="60" y="175" width="280" height="150" rx="14" fill="#FFFFFF" stroke="#4B5563" stroke-width="2.5"/>
+<text x="200.0" y="244.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">User</text>
+<text x="200.0" y="278.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">photo + question</text>
+<rect x="580" y="175" width="300" height="150" rx="14" fill="#FFFFFF" stroke="#4B5563" stroke-width="2.5"/>
+<text x="730.0" y="244.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Gradio UI</text>
+<text x="730.0" y="278.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">ui/app.py</text>
+<rect x="1100" y="175" width="310" height="150" rx="14" fill="#FFFFFF" stroke="#4B5563" stroke-width="2.5"/>
+<text x="1255.0" y="244.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">FastAPI backend</text>
+<text x="1255.0" y="278.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">app/main.py</text>
+<rect x="60" y="440" width="640" height="150" rx="14" fill="#EAF1FD" stroke="#2563EB" stroke-width="2.5"/>
+<text x="380.0" y="509.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Pipeline A: OpenCV + EasyOCR</text>
+<text x="380.0" y="543.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">EasyOCR: open-source · CPU · en, tr</text>
+<rect x="840" y="440" width="380" height="150" rx="14" fill="#EAF1FD" stroke="#2563EB" stroke-width="2.5"/>
+<text x="1030.0" y="509.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Pipeline B: VLM</text>
+<text x="1030.0" y="543.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">app/vlm_pipeline/</text>
+<rect x="330" y="730" width="560" height="150" rx="14" fill="#FFFFFF" stroke="#4B5563" stroke-width="2.5"/>
+<text x="610.0" y="799.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Shared extraction</text>
+<text x="610.0" y="833.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">prompts · validation · retry</text>
+<rect x="1010" y="730" width="380" height="150" rx="14" fill="#FFFFFF" stroke="#4B5563" stroke-width="2.5"/>
+<text x="1200.0" y="799.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">LLM client</text>
+<text x="1200.0" y="833.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">used by pipeline A</text>
+<rect x="1495" y="450" width="370" height="276" rx="14" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.5"/>
+<text x="1680.0" y="531.2" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#111827" text-anchor="middle">Google Gemini API</text>
+<text x="1680.0" y="565.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">gemini-3.5-flash-lite</text>
+<text x="1680.0" y="599.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">commercial API</text>
+<text x="1680.0" y="633.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">precision not disclosed</text>
+<text x="1680.0" y="667.2" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">by the provider</text>
+<rect x="60" y="960" width="1350" height="70" rx="12" fill="#FFFFFF" stroke="#4B5563" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="735" y="1004" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#374151" text-anchor="middle">Offline evaluation (evaluation/) - not part of a user request</text>
+<path d="M 340 222 L 576 222" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="361.76" y="184" width="192.48" height="32" fill="#FFFFFF"/>
+<text x="458" y="206" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">photo + question</text>
+<path d="M 576 278 L 344 278" fill="none" stroke="#374151" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#head)"/>
+<rect x="384.32" y="290" width="147.35999999999999" height="32" fill="#FFFFFF"/>
+<text x="458" y="312" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">Receipt JSON</text>
+<path d="M 880 222 L 1096 222" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="891.76" y="184" width="192.48" height="32" fill="#FFFFFF"/>
+<text x="988" y="206" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">image + question</text>
+<path d="M 1096 278 L 884 278" fill="none" stroke="#374151" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#head)"/>
+<rect x="914.32" y="290" width="147.35999999999999" height="32" fill="#FFFFFF"/>
+<text x="988" y="312" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">Receipt JSON</text>
+<path d="M 1130 325 L 1130 385 L 360 385 L 360 436" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="671.32" y="371" width="147.35999999999999" height="32" fill="#FFFFFF"/>
+<text x="745" y="393" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">/extract/ocr</text>
+<path d="M 1190 325 L 1190 436" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="1195" y="378" width="147.35999999999999" height="32" fill="#FFFFFF"/>
+<text x="1202" y="400" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="start">/extract/vlm</text>
+<path d="M 450 590 L 450 726" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="455" y="646" width="102.24" height="32" fill="#FFFFFF"/>
+<text x="462" y="668" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="start">OCR text</text>
+<path d="M 870 590 L 870 726" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="649.96" y="646" width="215.04" height="32" fill="#FFFFFF"/>
+<text x="858" y="668" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="end">prompt, validation</text>
+<path d="M 890 805 L 1006 805" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="908.16" y="768" width="79.67999999999999" height="32" fill="#FFFFFF"/>
+<text x="948" y="790" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="middle">prompt</text>
+<path d="M 1220 500 L 1491 500" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="1225" y="463" width="169.92" height="32" fill="#FFFFFF"/>
+<text x="1232" y="485" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="start">image + prompt</text>
+<path d="M 1390 805 L 1680 805 L 1680 730" fill="none" stroke="#374151" stroke-width="3" marker-end="url(#head)"/>
+<rect x="1477" y="768" width="158.64" height="32" fill="#FFFFFF"/>
+<text x="1484" y="790" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="normal" fill="#111827" text-anchor="start">text + prompt</text>
+</svg>
