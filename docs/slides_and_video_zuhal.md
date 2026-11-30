@@ -25,9 +25,9 @@ Title: **What the user gains**
 
 - Extraction in **2.0 s** per receipt (VLM, Turkish receipts), **2× faster** than OCR+LLM (4.5 s).
 - **$0.74 per 1,000 receipts** (Gemini paid-tier price; OCR+LLM $0.50).
-- Manual entry **85 s** → app + check **28 s**: **57 s saved per receipt (67%)**, **about 16 hours per 1,000 receipts**.
-- Typing **101 → 0 characters** per receipt.
-- But: the check caught **0 of 4** VLM errors → check date and total carefully.
+- Manual entry **85 s** → app + check **46 s**: **40 s saved per receipt (47%)**, **about 11 hours per 1,000 receipts**.
+- Typing **101 → 16 characters** per receipt.
+- The check fixed **2 of 4** VLM errors (wrong year, missing company word); 2 small address errors were missed.
 - Small print: "Stopwatch on 17 Turkish test receipts (10 manual, 7 check); latency from our evaluation runs;
   calculation in the report, heading 6."
 
@@ -53,11 +53,11 @@ Footer: "Full table, one row per use: report heading 9 / `docs/ai_usage.md`. No 
 > image directly, like Donut. We compare both: OCR plus an LLM, and a vision-language model. Fine-tuning LayoutLM was
 > our third option, but it needs far more labelled data."
 
-**1:40–2:00 – Gain and value and conclusion** (about 60 words)
+**1:40–2:00 – Gain and value and conclusion** (about 50 words)
 
 > "The vision model returns a receipt in two seconds for less than one tenth of a cent, and gets all four fields right on
-> 87 of 100 SROIE receipts. Checking its answer takes 28 seconds instead of 85 seconds of typing: about 16 hours saved
-> per thousand receipts. But our check missed all four wrong fields, so the user must check date and total carefully."
+> 87 of 100 SROIE receipts. Checking its answer takes 46 seconds instead of 85 seconds of typing: about 11 hours saved
+> per thousand receipts, and the check still caught a wrong year."
 
 Check before recording: Alternative Methods (heading 3) is written by members 2 and 3; keep the 0:15–0:30 sentence in
 line with their final table.
