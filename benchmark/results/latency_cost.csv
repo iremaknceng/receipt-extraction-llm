@@ -1,0 +1,7 @@
+set,method,n,failed,latency_mean_s,latency_median_s,latency_p90_s,latency_min_s,latency_max_s,ocr_stage_mean_s,llm_stage_mean_s,input_tokens_mean,output_tokens_mean,cost_usd_mean,receipts_with_retry,model
+sroie-subset100,OCR+LLM,100,0,5.47021,4.3075,9.7406,2.232,16.539,4.42955,1.04066,855.06,94.91,0.000493793,1,gemini/gemini-3.5-flash-lite
+sroie-subset100,VLM,100,0,2.64,2.366,3.6262999999999983,1.481,6.316,,,1570.53,93.37,0.0007045839999999999,0,gemini/gemini-3.5-flash-lite
+turkish-test,OCR+LLM,17,0,4.529764705882353,4.174,7.5694,1.805,7.854,3.5860588235294117,0.9437058823529412,828.3529411764706,99.76470588235294,0.0004979176470588235,0,gemini/gemini-3.5-flash-lite
+turkish-test,VLM,17,0,2.0206470588235295,1.445,3.4318000000000004,1.109,5.133,,,1578.4117647058824,105.0,0.0007360235294117647,0,gemini/gemini-3.5-flash-lite
+qa (24 questions),OCR+LLM,24,0,4.360375,3.6704999999999997,8.0293,1.941,9.44,,,,,,0,
+qa (24 questions),VLM,24,0,1.7959583333333333,1.444,2.4543,1.024,6.971,,,,,,0,
