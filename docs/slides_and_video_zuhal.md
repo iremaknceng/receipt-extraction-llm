@@ -37,7 +37,7 @@ Title: **Where we used AI – and how we checked it**
 
 | Tool | Used for | Checked by |
 |---|---|---|
-| Claude / Claude Code | First versions of pipeline code, tests, UI, data scripts, benchmark scripts | Unit tests (all pass), runs on real receipts, line-by-line review by the owner |
+| Claude / Claude Code | First versions of pipeline code, tests, UI, data scripts, benchmark scripts | Unit tests (all pass), runs on real receipts, review by the owner |
 | Claude | Labelling-rule and ground-truth drafts | Every label compared with its photo by hand |
 | Claude | Literature search, report drafts | Every paper opened on arXiv; every number re-run from our scripts |
 
