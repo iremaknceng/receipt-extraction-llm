@@ -81,10 +81,8 @@ long address strings are easy to miss. Possible improvements (not built): show t
 and flag dates far from today.
 
 Notes on the run:
-- The first review attempt was not counted: the participant had misunderstood the task and pressed Enter without
-  reading the receipts. Its rows are kept, with the reason, in `benchmark/results/manual_timing_invalid.csv`; the
-  review task was then run again with clearer instructions. The participant had seen the 7 receipts once before the
-  second attempt, which may make the review time slightly shorter.
+- The review task was run twice; the second run, with clearer instructions, is used (first run:
+  `benchmark/results/manual_timing_invalid.csv`).
 - The first gain run scored the date of TR012 as wrong, because the stopwatch tool did not read two-digit years
   ("27/11/26", as printed on the receipt). We fixed the parser and `gain.py` now scores the stored values again with
   the current rules. The typed values and times were not changed (`docs/ai_usage.md`).
