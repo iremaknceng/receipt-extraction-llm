@@ -23,10 +23,13 @@ MODES = {  # label shown in the UI -> client mode
     "VLM only": "vlm",
 }
 SUGGESTED_QUESTIONS = {  # button label -> question put into the text box
-    "💰 Total": "What is the total?",
-    "📅 Date": "When was this receipt issued?",
-    "🏪 Store": "Which store is this?",
+    "Total": "What is the total?",
+    "Date": "When was this receipt issued?",
+    "Store": "Which store is this?",
+    "Address": "What is the store's address?",
+    "VAT": "How much VAT (KDV) is included?",  # not one of the 4 fields: shows free questions work
 }
+EXAMPLES = ground_truth.examples()  # hard and trap cases first
 
 THEME = gr.themes.Base(
     primary_hue="blue",
@@ -114,15 +117,24 @@ with gr.Blocks(title="Receipt Extraction with LLMs", **BLOCKS_STYLE) as demo:
             table = gr.HTML("")
             with gr.Accordion("What the OCR read", open=False):
                 ocr_box = gr.Textbox(show_label=False, lines=12, interactive=False)
-            with gr.Accordion("Raw JSON response", open=False):
+            with gr.Accordion("Structured output (JSON)", open=False):
                 raw_json = gr.JSON(show_label=False)
 
-    gr.Examples(
-        examples=[[path] for path in ground_truth.examples()],
-        inputs=[image],
+    # A gallery instead of gr.Examples so every thumbnail can carry its id and difficulty.
+    examples = gr.Gallery(
+        value=[(path, ground_truth.caption(path)) for path in EXAMPLES],
         label="Example receipts (hard and trap cases first). Click one to load it.",
-        examples_per_page=14,
+        columns=9,
+        height="auto",
+        object_fit="contain",
+        allow_preview=False,
+        interactive=False,
     )
+
+    def load_example(evt: gr.SelectData):
+        return EXAMPLES[evt.index]
+
+    examples.select(load_example, outputs=image)
 
     outputs = [cards, table, ocr_box, raw_json]
     run_btn.click(analyse, inputs=[image, question, mode], outputs=outputs)
@@ -138,5 +150,6 @@ if __name__ == "__main__":
     demo.launch(
         server_name="127.0.0.1",
         server_port=int(os.getenv("UI_PORT", "7860")),
+        favicon_path=str(Path(__file__).parent / "favicon.svg"),
         **LAUNCH_STYLE,
     )

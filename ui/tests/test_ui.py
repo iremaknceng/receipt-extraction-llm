@@ -177,3 +177,45 @@ def test_furkans_detailed_shape_with_error_but_values_is_partial():
     not_connected = {"result": {"receipt": EMPTY, "ocr_text": "A", "attempts": 0, "error": None}}
     assert render.status(render.unpack(not_connected))[0] == "empty"
     assert render.ocr_text({"ocr_llm": render.unpack(not_connected)}) == "A"
+
+
+def test_card_shows_model_and_tokens_and_long_answers_use_body_font():
+    b = {"receipt": {**EMPTY, "total": 5.0, "answer": "The receipt was issued on 17 October 2026."},
+         "latency_s": 2.0, "model": "gemini/gemini-3.5-flash", "input_tokens": 1529, "output_tokens": 578}
+    out = render.cards({"vlm": render.unpack(b)}, "When?")
+    assert "1,529 in / 578 out tokens" in out
+    assert "<dt>gemini-3.5-flash</dt><dd>Google Gemini API, cloud</dd>" in out
+    assert 'class="rx-a long"' in out
+    short = render.cards({"vlm": render.unpack({**b, "receipt": {**EMPTY, "answer": "1600.17"}})}, "Total?")
+    assert 'class="rx-a">1600.17' in short
+
+
+def test_usage_line_is_empty_without_data():
+    assert render.usage_line(render.unpack(block())) == ""
+    assert render.usage_line(render.unpack({"receipt": EMPTY, "model": "custom"})) == ""
+
+
+def test_example_captions_only_mark_hard_and_trap_receipts():
+    assert ground_truth.caption("x/TR016.jpg") == "Trap"
+    assert ground_truth.caption("TR003.jpg") == "Hard"
+    assert ground_truth.caption("TR001.jpg") is None
+    assert ground_truth.caption("X51005676546.jpg") is None
+    assert ground_truth.caption("unknown.png") is None
+
+
+def test_run_steps_show_where_each_part_runs():
+    ocr = render.unpack({"receipt": EMPTY, "model": "gemini/gemini-3.5-flash-lite"})
+    assert render.run_steps("ocr_llm", ocr) == [
+        ("EasyOCR (en, tr)", "this computer, CPU"),
+        ("gemini-3.5-flash-lite", "Google Gemini API, cloud"),
+    ]
+    assert render.run_steps("vlm", render.unpack({"receipt": EMPTY, "model": "ollama/qwen2.5vl"})) == [
+        ("qwen2.5vl", "Ollama, this computer")]
+    assert render.run_steps("vlm", render.unpack({"error": "x"})) == []
+
+
+def test_ocr_step_text_still_matches_the_ocr_pipeline_code():
+    # If (2) changes the OCR engine, languages or GPU use, update LOCAL_STEPS in ui/render.py.
+    from pathlib import Path
+    code = (Path(__file__).resolve().parents[2] / "app" / "ocr_pipeline" / "pipeline.py").read_text(encoding="utf-8")
+    assert 'easyocr.Reader(["en", "tr"], gpu=False)' in code

@@ -15,6 +15,14 @@ METHODS = {
 
 EMPTY = "—"
 
+# Where each part runs (R3). The OCR step does not report itself in the API response,
+# so it is written here; ui/tests checks it against app/ocr_pipeline/pipeline.py.
+LOCAL_STEPS = {"ocr_llm": [("EasyOCR (en, tr)", "this computer, CPU")]}
+PROVIDERS = {  # model prefix returned by the backend -> where that model runs
+    "gemini": "Google Gemini API, cloud",
+    "ollama": "Ollama, this computer",
+}
+
 
 # ---------------------------------------------------------------- API -> dict
 
@@ -58,16 +66,40 @@ def unpack(block: Any) -> dict:
         attempts=pick("attempts"),
         partial=partial,
         error=error,
+        model=pick("model"),
+        input_tokens=pick("input_tokens"),
+        output_tokens=pick("output_tokens"),
     )
 
 
 def _result(fields=None, answer=None, evidence=None, latency_s=None, ocr_text=None,
-            attempts=None, partial=False, error=None) -> dict:
+            attempts=None, partial=False, error=None, model=None,
+            input_tokens=None, output_tokens=None) -> dict:
     return {
         "fields": fields or {f: None for f in FIELDS},
         "answer": answer, "evidence": evidence, "latency_s": latency_s,
         "ocr_text": ocr_text, "attempts": attempts, "partial": partial, "error": error,
+        "model": model, "input_tokens": input_tokens, "output_tokens": output_tokens,
     }
+
+
+def usage_line(result: dict) -> str:
+    """Token use, e.g. '1,529 in / 578 out tokens'."""
+    tin, tout = result.get("input_tokens"), result.get("output_tokens")
+    if isinstance(tin, int) and isinstance(tout, int) and (tin or tout):
+        return f"{tin:,} in / {tout:,} out tokens"
+    return ""
+
+
+def run_steps(key: str, result: dict) -> list[tuple[str, str]]:
+    """[(component, where it runs)] for one method, e.g. [('EasyOCR (en, tr)', 'this computer, CPU'),
+    ('gemini-3.5-flash-lite', 'Google Gemini API, cloud')]."""
+    steps = list(LOCAL_STEPS.get(key, []))
+    model = result.get("model")
+    if model and model != "custom":
+        provider, _, name = str(model).partition("/")
+        steps.append((name or provider, PROVIDERS.get(provider, provider)))
+    return steps
 
 
 def status(result: dict) -> tuple[str, str]:
@@ -166,14 +198,25 @@ def cards(results: dict[str, dict], question: Optional[str]) -> str:
                 + f'<span class="rx-bar"><span style="width:{width:.0f}%"></span></span></div>'
             )
 
+        steps = run_steps(key, result)
+        steps_html = (
+            '<dl class="rx-steps">'
+            + "".join(f"<div><dt>{_e(c)}</dt><dd>{_e(w)}</dd></div>" for c, w in steps)
+            + "</dl>"
+        ) if steps else ""
+        usage = usage_line(result)
+        usage_html = steps_html + (f'<p class="rx-usage">{_e(usage)}</p>' if usage else "")
+
         if result["error"]:
             body = f'<p class="rx-error-msg">{_e(result["error"])}</p>'
         elif question:
             answer = result["answer"]
-            answer_html = (
-                f'<div class="rx-a">{_e(answer)}</div>' if not is_missing(answer)
-                else '<div class="rx-a rx-none">No answer returned</div>'
-            )
+            if is_missing(answer):
+                answer_html = '<div class="rx-a rx-none">No answer returned</div>'
+            else:
+                # short values ("1600.17") look like a printed total; sentences stay readable
+                long = " long" if len(str(answer)) > 24 else ""
+                answer_html = f'<div class="rx-a{long}">{_e(answer)}</div>'
             evidence = result["evidence"]
             body = (
                 f'<div class="rx-answer"><div class="rx-q">{_e(question)}</div>{answer_html}'
@@ -190,7 +233,7 @@ def cards(results: dict[str, dict], question: Optional[str]) -> str:
             f'<article class="rx-card m-{_e(key)}">'
             f'<div class="rx-card-head"><div><h3>{_e(name)}</h3><p>{_e(subtitle)}</p></div>'
             f'<span class="rx-status {css}">{_e(label)}</span></div>'
-            f"{timing}{body}</article>"
+            f"{timing}{usage_html}{body}</article>"
         )
     return f'<div class="rx-cards cols-{len(out)}">{"".join(out)}</div>'
 

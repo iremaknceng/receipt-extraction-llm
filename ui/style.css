@@ -160,6 +160,13 @@ td.bad .rx-mark { color: var(--rx-bad); }
 .rx-answer { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rx-rule); }
 .rx-q { font-size: .82rem; color: var(--rx-muted); }
 .rx-a { font-size: 1.3rem; font-weight: 600; margin-top: 4px; font-family: var(--rx-mono); letter-spacing: -0.01em; }
+.rx-a.long { font-family: inherit; font-size: 1.05rem; font-weight: 500; line-height: 1.45; letter-spacing: 0; }
+.rx-usage { margin: 6px 0 0; font-size: .78rem; color: var(--rx-muted); font-family: var(--rx-mono); }
+/* which component runs where (R3): "EasyOCR (en, tr)   this computer, CPU" */
+.rx-steps { margin: 12px 0 0; display: grid; gap: 4px; font-size: .82rem; }
+.rx-steps div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+.rx-steps dt { font-family: var(--rx-mono); color: var(--rx-ink); overflow-wrap: anywhere; }
+.rx-steps dd { margin: 0; color: var(--rx-muted); text-align: right; }
 .rx-a.rx-none { font-family: inherit; font-size: .95rem; font-weight: 400; color: var(--rx-muted); }
 .rx-evidence { font-size: .82rem; color: var(--rx-muted); margin-top: 6px; }
 .rx-error-msg { margin: 12px 0 0; font-size: .88rem; color: var(--rx-bad); line-height: 1.45; }
@@ -181,7 +188,8 @@ td.bad .rx-mark { color: var(--rx-bad); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-/* Gradio's own HTML styles draw solid borders around every table cell; the receipt
+/* Gradio's own HTML styles (.prose table/tr/td/th) draw solid borders around every row and
+   cell; with border-collapse the row borders show as a frame and column lines. The receipt
    only wants its dashed horizontal rules. Higher specificity + !important wins. */
 .gradio-container .rx-paper table.rx-table,
 .gradio-container .rx-paper table.rx-table th,
@@ -193,6 +201,6 @@ td.bad .rx-mark { color: var(--rx-bad); }
 .gradio-container .rx-paper table.rx-table td { border-bottom: 1px dashed var(--rx-rule) !important; }
 .gradio-container .rx-paper table.rx-table thead th { border-bottom: none !important; background: transparent !important; }
 .gradio-container .rx-paper table.rx-table tbody tr:last-child > * { border-bottom: 1.5px dashed var(--rx-rule) !important; }
-.gradio-container .rx-paper table.rx-table tr { background: transparent !important; }
+.gradio-container .rx-paper table.rx-table tr { background: transparent !important; border: none !important; }
 .gradio-container .rx-paper table.rx-table td.ok  { background: var(--rx-good-bg) !important; }
 .gradio-container .rx-paper table.rx-table td.bad { background: var(--rx-bad-bg) !important; }

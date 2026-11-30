@@ -72,3 +72,9 @@ def examples() -> list[str]:
     paths = [DATA / "turkish" / r["image"] for r in turkish]
     paths += sorted((DATA / "samples").glob("*.jpg"))
     return [str(p) for p in paths if p.exists()]
+
+
+def caption(image_path: str) -> Optional[str]:
+    """Label under an example thumbnail: 'Hard' or 'Trap' for difficult receipts, otherwise none."""
+    difficulty = (lookup(image_path) or {}).get("difficulty")
+    return {"hard": "Hard", "trap": "Trap"}.get(difficulty)
