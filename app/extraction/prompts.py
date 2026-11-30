@@ -29,7 +29,9 @@ FIELD_RULES = (
     "no thousands separator, for example 1600.17 for 1.600,17. It can be negative for "
     "refunds: keep the minus sign.\n"
     "- answer and evidence: if a user question is given, answer it using only the receipt "
-    "and put the supporting receipt text in evidence. Otherwise set both to null."
+    "and put the supporting receipt text in evidence. If the answer is not on the receipt, "
+    "set answer to null. Keep answer short: just the value when the question asks for one, "
+    "otherwise one short sentence. If no question is given, set both to null."
 )
 
 

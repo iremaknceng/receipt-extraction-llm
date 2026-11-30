@@ -1,0 +1,13 @@
+﻿method,field,correct,n,accuracy,ci_low,ci_high,precision,recall,f1
+OCR+LLM,company,4,5,0.8,0.3755,0.9638,1.0,0.8,0.8889
+OCR+LLM,address,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+OCR+LLM,date,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+OCR+LLM,total,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+VLM,company,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+VLM,address,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+VLM,date,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+VLM,total,5,5,1.0,0.5655,1.0,1.0,1.0,1.0
+OCR+LLM,ALL_FIELDS_CORRECT,4,5,0.8,0.3755,0.9638,,,
+VLM,ALL_FIELDS_CORRECT,5,5,1.0,0.5655,1.0,,,
+OCR+LLM,MICRO,,,,,,1.0,0.95,0.9744
+VLM,MICRO,,,,,,1.0,1.0,1.0

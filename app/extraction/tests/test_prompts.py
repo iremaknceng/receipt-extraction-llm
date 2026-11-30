@@ -15,6 +15,14 @@ def test_build_ocr_prompt_without_hint():
     assert "SOME TEXT" in prompt and "invalid" not in prompt
 
 
+def test_prompt_contains_answer_rules():
+    prompt = build_prompt(question="How many people ate?")
+    assert "If the answer is not on the receipt, set answer to null." in prompt
+    assert "just the value when the question asks for one" in prompt
+    assert "otherwise one short sentence" in prompt
+    assert "If no question is given, set both to null." in prompt
+
+
 def test_prompt_contains_registered_company_rule():
     prompt = build_prompt()
     assert "registered company name" in prompt
