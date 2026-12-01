@@ -13,7 +13,7 @@ Both pipelines return the same schema:
 
 ```json
 {
-  "merchant": "Migros",
+  "company": "Migros",
   "date": "2026-11-27",
   "address": "Atatürk Cad. No:1, İstanbul",
   "total": 123.50
