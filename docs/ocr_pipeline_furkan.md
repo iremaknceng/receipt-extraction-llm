@@ -157,6 +157,8 @@ What this shows:
   misread characters; in 2 fields (TR002) our line ordering mixed two lines.
 - In 2 of the 8 fields (TR019 company, TR010 total) the LLM could also have done better with the same text.
 - The TR002 error comes from our own line ordering (`satirlara_diz`, threshold 0.6 × box height), not from EasyOCR.
+  The same joining happened twice on TR019 (`White` + `Chocolate Mocha Venti`, `TOPKDV` + `TOPLAM`), there without a
+  wrong field: the total was still read as 265,00.
   A smaller threshold would separate such lines, but could also split one slightly tilted line into two. We did not
   change the code after the evaluation, so the measured results stay valid for the submitted code.
 - The cleanup rules did not catch every case: `*850 ,@ 00` (TR002) and `TOPKDV 25 00` (TR010) still contain stray
@@ -167,7 +169,7 @@ What this shows:
 - No measured comparison with Tesseract or PaddleOCR (see 3.x).
 - The cleanup rules were written from the synthetic test receipt; on real receipts some stray characters remain (5.x.7),
   and the rules could also change text that was read correctly (for example a word made only of the letter O and digits).
-- Line ordering can join two printed lines that sit close together (TR002, 5.x.7).
+- Line ordering can join two printed lines that sit close together (TR002 and TR019, 5.x.7).
 - The OCR text is not stored with the predictions; we checked the error causes on 4 receipts (8 of 16 wrong fields)
   by running the OCR step again, not on all of them.
 - CPU only; a GPU would shorten the OCR step but not every user has one.
