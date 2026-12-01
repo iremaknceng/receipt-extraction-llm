@@ -123,25 +123,53 @@ So pipeline A is slower than the VLM (2.64 s and 2.02 s) mainly because of local
 because of the LLM call.
 
 **Where the errors come from (Turkish test set).** OCR+LLM got 16 fields wrong on 11 of the 17 receipts
-(`evaluation/results/turkish-test/errors.md`). Judging from the wrong values, we sorted them as follows. The OCR text
-itself is not saved in the prediction files, so this is our reading of the outputs, not a measurement.
+(`evaluation/results/turkish-test/errors.md`). The prediction files do not keep the OCR text, so we first sorted the
+errors by looking at the wrong values:
 
 | Likely cause | Wrong fields | Examples |
 |---|---|---|
 | OCR misread letters or digits | 11 | TR019 (blurry): company `ShaYa Kahve San VE Tic A.$`, date `2020-10-26` instead of `2026-10-26`; TR016 (low resolution): month `06` instead of `08`; TR010: total `4275.0` instead of `275.00` |
-| Text from a neighbouring line or column mixed in (reading order) | 3 | TR002: `TİC . MAH . LİMİTED ŞİRKETİ` ends up in the address and `MERKEZ` in the company |
+| Text from a neighbouring line mixed in (reading order) | 3 | TR002: `TİC . MAH . LİMİTED ŞİRKETİ` ends up in the address and `MERKEZ` in the company |
 | Field missing or only partly given | 2 | TR012: company empty; TR007: brand name missing from the company |
 
-Most errors are in the company and address fields, which are long, uppercase, full of Turkish letters and abbreviations,
-and printed in small type. The total, a short number next to a clear label, was right on 16 of 17 Turkish receipts
-(94.1%) and 93 of 100 SROIE receipts.
+Then we checked this on real receipts (5.x.7).
 
-### 5.x.7 Limitations of the OCR step
+### 5.x.7 Check on real receipts
+
+On 2026-12-01 Furkan ran the OCR step of the repository code on his Mac (CPU) for the four Turkish test receipts with
+the most instructive errors: `python -m app.ocr_pipeline.pipeline data/turkish/images/<id>.jpg`. This prints the OCR
+text that pipeline A sends to the LLM. We compared it with the receipt photos and with `errors.md`. These four receipts
+hold 8 of the 16 wrong fields. All 8 are explained by the OCR text:
+
+| Receipt | Wrong field (got → expected) | What the OCR text says | Where the error starts |
+|---|---|---|---|
+| TR019 | date `2020-10-26` → `2026-10-26` | `Takih 26/10/2020` | OCR (last digit 6 read as 0) |
+| TR019 | company `ShaYa Kahve San VE Tic A.$` → `STARBUCKS COFFEE SHAYA KAHVE SAN VE TİC. A.Ş.` | `STARBUCKS COFFEE` / `ShaYa Kahve San VE Tic A.$` | OCR (Ş read as $), **and** the LLM left out the first line, which OCR had read correctly |
+| TR019 | address | `KETERBURGAz KAHvEALTI IEVK İİ` / `GÖK TÜPK KöYüj iST CD No: 12` / `... EYÜP/HST` | OCR (many letters wrong) |
+| TR016 | date `2026-06-10` → `2026-08-10` | `Duzenlece Tarihi: 10.06.2026` | OCR (the receipt prints `10.08.2026`; 8 read as 6); the whole receipt is read poorly (photo only 346 px wide) |
+| TR010 | total `4275.0` → `275.00` | `TOPLAM 4275,00`, but `'275,00` twice on other lines | OCR (the receipt prints `*275,00`; the `*` read as `4`), **and** the LLM did not compare it with the other two lines |
+| TR010 | address | `CEVİZL tK Vh Vok Suvbul SK` / `No; 24/B BaktRkoY/tSTAHBUL` | OCR (many letters wrong) |
+| TR002 | company and address | `CEF LEAP GIDA SANAYİ VE` / `MERKEZ TİC . MAH . LİMİTED ŞİRKETİ EYÜP SULTAN CAD NO` | **Our line ordering**: the printed lines `TİC. LİMİTED ŞİRKETİ` and `MERKEZ MAH. EYÜP SULTAN CAD. NO` sit very close and were joined into one line, so company and address words got mixed |
+
+What this shows:
+
+- The OCR step is the main source of errors: all 8 wrong values can already be seen in the OCR text. In 6 fields EasyOCR
+  misread characters; in 2 fields (TR002) our line ordering mixed two lines.
+- In 2 of the 8 fields (TR019 company, TR010 total) the LLM could also have done better with the same text.
+- The TR002 error comes from our own line ordering (`satirlara_diz`, threshold 0.6 × box height), not from EasyOCR.
+  A smaller threshold would separate such lines, but could also split one slightly tilted line into two. We did not
+  change the code after the evaluation, so the measured results stay valid for the submitted code.
+- The cleanup rules did not catch every case: `*850 ,@ 00` (TR002) and `TOPKDV 25 00` (TR010) still contain stray
+  characters. The totals of these receipts were still extracted correctly, except TR010.
+
+### 5.x.8 Limitations of the OCR step
 
 - No measured comparison with Tesseract or PaddleOCR (see 3.x).
-- The cleanup rules were checked only on the synthetic test receipt; they could also change text that was read
-  correctly (for example a word made only of the letter O and digits).
-- The OCR text is not stored with the predictions, so OCR errors and LLM errors cannot be separated exactly.
+- The cleanup rules were written from the synthetic test receipt; on real receipts some stray characters remain (5.x.7),
+  and the rules could also change text that was read correctly (for example a word made only of the letter O and digits).
+- Line ordering can join two printed lines that sit close together (TR002, 5.x.7).
+- The OCR text is not stored with the predictions; we checked the error causes on 4 receipts (8 of 16 wrong fields)
+  by running the OCR step again, not on all of them.
 - CPU only; a GPU would shorten the OCR step but not every user has one.
 
 References used here (numbers as in [`references.md`](references.md)): [2] CRAFT, [4] Donut, [10] EasyOCR.
