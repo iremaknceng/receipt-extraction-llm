@@ -8,7 +8,6 @@ Members who used AI and have no rows yet: please replace your [TODO] row with yo
 
 | Tool | What it was used for | Part of the project | Team member(s) | How the output was checked |
 |---|---|---|---|---|
-| [TODO] | [TODO] | app/main.py, run.py, README.md | İrem Akıncı (1) | [TODO] |
 | Claude | Advice on which project role to take; plan of my tasks and deadlines from the team schedule; drafting messages to teammates | Planning (no code) | Furkan Canik | Checked the plan against the team task table myself. |
 | Claude | Setup help on macOS: installing easyocr and opencv-python, fixing the SSL certificate error when EasyOCR downloaded its model (Install Certificates.command) | Setup (no code) | Furkan Canik | Ran every command myself; after the fix the models downloaded and the script ran. |
 | Claude | Generated a synthetic test receipt image (fictional "ORNEK MARKET", labelled as a test receipt) with known contents, to check the OCR output | Local testing only (not in the repo) | Furkan Canik | Opened the image and compared it with the OCR output line by line. Not used in evaluation. |
