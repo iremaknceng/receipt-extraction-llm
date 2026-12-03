@@ -1,8 +1,8 @@
 """Gradio interface for receipt extraction. Owner: (7) Frontend / UI Developer
 
-Run (with the backend already running via `python run.py`):
-    python ui/app.py
-Then open http://127.0.0.1:7860
+Run from the repository root: python run.py
+(starts the backend and this interface together, then opens http://127.0.0.1:7860)
+To start only the interface when the backend is already running: python ui/app.py
 """
 from __future__ import annotations
 

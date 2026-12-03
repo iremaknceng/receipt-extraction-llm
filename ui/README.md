@@ -5,12 +5,14 @@ The UI only talks to the backend over HTTP (`/extract/compare`, `/extract/ocr`, 
 
 ## Run
 
-Two terminals, both from the repository root with the venv active:
+From the repository root with the venv active:
 
 ```bash
-python run.py        # 1) backend  -> http://127.0.0.1:8000
-python ui/app.py     # 2) interface -> http://127.0.0.1:7860
+python run.py        # backend (http://127.0.0.1:8000) + interface (http://127.0.0.1:7860)
 ```
+
+This one command starts both and opens the interface in the browser; Ctrl+C stops both.
+To work on the interface alone while the backend is already running: `python ui/app.py`.
 
 Settings (optional, environment variables): `BACKEND_URL` (default `http://127.0.0.1:8000`),
 `BACKEND_TIMEOUT_S` (default 300), `UI_PORT` (default 7860).
