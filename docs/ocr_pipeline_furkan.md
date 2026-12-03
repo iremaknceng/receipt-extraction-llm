@@ -7,7 +7,7 @@ member 4 and is only referred to here. Every number below comes from the team's 
 
 ---
 
-## 3.x Alternatives for reading the receipt (pipeline A)
+## 3.1 Choosing the OCR engine (OCR+LLM pipeline)
 
 Pipeline A splits the task in two: an OCR engine turns the photo into plain text, and a text-only LLM (Gemini) finds
 the fields in that text. For the first step we had to choose an OCR engine. We looked at the three open-source engines
@@ -166,7 +166,7 @@ What this shows:
 
 ### 5.4.8 Limitations of the OCR step
 
-- No measured comparison with Tesseract or PaddleOCR (see 3.x).
+- No measured comparison with Tesseract or PaddleOCR (see 3.1).
 - The cleanup rules were written from the synthetic test receipt; on real receipts some stray characters remain (5.4.7),
   and the rules could also change text that was read correctly (for example a word made only of the letter O and digits).
 - Line ordering can join two printed lines that sit close together (TR002 and TR019, 5.4.7).
