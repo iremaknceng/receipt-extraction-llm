@@ -6,6 +6,8 @@ Vector version: [architecture/architecture.svg](architecture/architecture.svg). 
 
 ## Request flow
 
+`python run.py` starts both the FastAPI backend (127.0.0.1:8000) and the Gradio UI (127.0.0.1:7860) with one command and opens the UI in the browser; `python run.py --api-only` starts only the backend.
+
 1. The user uploads a receipt photo (JPEG or PNG) in the Gradio UI and can add a question.
 2. The UI sends the image and the question to the FastAPI backend over HTTP (`/extract/ocr`, `/extract/vlm` or `/extract/compare`, which runs both).
 3. Pipeline A (OCR + LLM) prepares the image with OpenCV, reads the text with EasyOCR on the local CPU and sends the text with the prompt to Gemini.
@@ -18,7 +20,7 @@ Vector version: [architecture/architecture.svg](architecture/architecture.svg). 
 | Component | Code | What it does | Model / library | Runs on |
 |---|---|---|---|---|
 | User interface | `ui/app.py`, `ui/client.py` | Upload (file, clipboard, webcam), question, side-by-side results | Gradio | User's computer, 127.0.0.1:7860 |
-| Backend API | `app/main.py`, `run.py` | Receives the image and question, calls the pipelines, returns JSON | FastAPI, Uvicorn | User's computer, 127.0.0.1:8000 |
+| Backend API | `app/main.py` | Receives the image and question, calls the pipelines, returns JSON | FastAPI, Uvicorn | User's computer, 127.0.0.1:8000 |
 | Preprocessing | `app/ocr_pipeline/pipeline.py` | Grayscale, upscaling to at least 1000 px width, CLAHE contrast, denoising, deskewing (up to 15°) | OpenCV | User's computer (CPU) |
 | OCR | `app/ocr_pipeline/pipeline.py` | Finds and reads the text lines, sorts them top to bottom, fixes common OCR errors | EasyOCR, open-source (PyTorch), languages en + tr, `gpu=False`. Precision: not set in the code (library default) | User's computer (CPU) |
 | VLM pipeline | `app/vlm_pipeline/pipeline.py` | Checks the image type, sends image + prompt to the model, counts tokens | Google Gemini API via `google-genai` | Request built locally, model runs in Google Cloud |
