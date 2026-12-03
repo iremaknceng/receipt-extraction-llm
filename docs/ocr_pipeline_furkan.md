@@ -40,19 +40,19 @@ large cost:
 - But every OCR mistake reaches the LLM, which cannot see the image to correct it. On our test sets OCR+LLM was clearly
   less accurate: mean field accuracy 83.2% vs 96.5% for the VLM on SROIE (100 receipts) and 76.5% vs 94.1% on the
   Turkish test set (17 receipts) (`evaluation/results/*/results_table.md`). It was also slower (5.47 s vs 2.64 s per
-  SROIE receipt), and most of that time is the OCR step (see 5.x.6).
+  SROIE receipt), and most of that time is the OCR step (see 5.4.6).
 
 This is the trade-off described in the literature: OCR errors propagate to the extraction step, which is the reason
 OCR-free models such as Donut were proposed [4].
 
 ---
 
-## 5.x Implementation of the OCR step
+## 5.4 Implementation of the OCR step
 
 Code: `app/ocr_pipeline/pipeline.py`. The OCR step takes the image as bytes (as uploaded through the API) and returns
 plain text, one receipt line per text line. Libraries: OpenCV and NumPy for the image, EasyOCR for reading.
 
-### 5.x.1 Preprocessing (`on_isle`)
+### 5.4.1 Preprocessing (`on_isle`)
 
 | Step | What the code does | Why |
 |---|---|---|
@@ -63,14 +63,14 @@ plain text, one receipt line per text line. Libraries: OpenCV and NumPy for the 
 | Denoise | `cv2.fastNlMeansDenoising`, strength `h=5` (kept light) | Removes paper texture and camera noise without blurring the characters |
 | Deskew (`egiklik_duzelt`) | Otsu threshold → coordinates of the dark (text) pixels → angle of their minimum-area rectangle, normalised to −45°…45°. The image is rotated only if the angle is between 0.5° and 15° | Slightly tilted photos; large angles are left alone because the estimate is not reliable there |
 
-### 5.x.2 Reading the text (`ocr_text`)
+### 5.4.2 Reading the text (`ocr_text`)
 
 - EasyOCR `Reader(["en", "tr"], gpu=False)`: English and Turkish, CPU only, so it runs on every team member's laptop.
   The reader is created once, on first use, and then reused; EasyOCR is imported only at that moment, so the API starts
   even on a computer where EasyOCR is not installed yet.
 - `readtext(..., detail=1)` returns every detected text box with its corner points.
 
-### 5.x.3 Line ordering and cleanup
+### 5.4.3 Line ordering and cleanup
 
 **Line ordering (`satirlara_diz`).** EasyOCR returns boxes, not lines, and not in reading order. The code takes the
 vertical centre and height of each box, sorts the boxes top to bottom, starts a new line when the next box is lower by
@@ -86,18 +86,18 @@ one line, with the label next to its amount, which is what the LLM needs to matc
 | I or l before a unit → 1 | `SUT IL` → `SUT 1L` |
 | Collapse repeated spaces | `TOPLAM  364.00` → `TOPLAM 364.00` |
 
-### 5.x.4 Interface to the rest of the system
+### 5.4.4 Interface to the rest of the system
 
 | Function | Returns | Used by |
 |---|---|---|
-| `ocr_text(image_bytes)` | Plain OCR text | The functions below; command-line test `python -m app.ocr_pipeline.pipeline <image>` |
-| `run_ocr_pipeline(image_bytes, llm=None, question=None)` | `Receipt` | Backend `app/main.py`, evaluation `evaluation/run_predictions.py` |
-| `run_ocr_pipeline_detailed(...)` | `receipt`, `ocr_text`, `attempts`, `error`, `model`, `latency_s`, `ocr_latency_s`, tokens | UI (7) and benchmark (8) |
+| `ocr_text(image_bytes)` | Plain OCR text | `run_ocr_pipeline_detailed`; command-line test `python -m app.ocr_pipeline.pipeline <image>` |
+| `run_ocr_pipeline_detailed(image_bytes, llm=None, question=None)` | `receipt`, `ocr_text`, `attempts`, `error`, `model`, `latency_s`, `ocr_latency_s`, tokens | Backend `app/main.py` (`/extract/ocr` and `/extract/compare`, which the UI (7) calls) and evaluation `evaluation/run_predictions.py`, whose prediction files the benchmark (8) uses |
+| `run_ocr_pipeline(image_bytes, llm=None, question=None)` | `Receipt` | Short form: calls `run_ocr_pipeline_detailed` and returns only the receipt. Not called by the backend or the evaluation; covered by the unit tests in `app/extraction/tests/test_ocr_pipeline_llm.py` |
 
 `run_ocr_pipeline_detailed` and the `question` parameter were added at the request of the UI developer (7). The Gemini
 client, the timing and the token counts inside these two functions were added by member 4.
 
-### 5.x.5 Problems found during development
+### 5.4.5 Problems found during development
 
 1. **Skew correction turned the receipt sideways.** The first version read a 2° tilt as −88°, because the pixel
    coordinates were passed to OpenCV in (row, column) order and the angle was not normalised. The test receipt was then
@@ -109,7 +109,7 @@ client, the timing and the token counts inside these two functions were added by
 
 These were found on a synthetic test receipt with known contents (not part of any test set).
 
-### 5.x.6 What the measurements say about the OCR step
+### 5.4.6 What the measurements say about the OCR step
 
 **Speed.** On the CPU of a laptop, the OCR step takes most of the time of pipeline A
 (`benchmark/results/latency_cost.md`, `ocr_latency_s` in `evaluation/predictions/`):
@@ -132,9 +132,9 @@ errors by looking at the wrong values:
 | Text from a neighbouring line mixed in (reading order) | 3 | TR002: `TİC . MAH . LİMİTED ŞİRKETİ` ends up in the address and `MERKEZ` in the company |
 | Field missing or only partly given | 2 | TR012: company empty; TR007: brand name missing from the company |
 
-Then we checked this on real receipts (5.x.7).
+Then we checked this on real receipts (5.4.7).
 
-### 5.x.7 Check on real receipts
+### 5.4.7 Check on real receipts
 
 On 2026-12-01 Furkan ran the OCR step of the repository code on his Mac (CPU) for the four Turkish test receipts with
 the most instructive errors: `python -m app.ocr_pipeline.pipeline data/turkish/images/<id>.jpg`. This prints the OCR
@@ -164,12 +164,12 @@ What this shows:
 - The cleanup rules did not catch every case: `*850 ,@ 00` (TR002) and `TOPKDV 25 00` (TR010) still contain stray
   characters. The totals of these receipts were still extracted correctly, except TR010.
 
-### 5.x.8 Limitations of the OCR step
+### 5.4.8 Limitations of the OCR step
 
 - No measured comparison with Tesseract or PaddleOCR (see 3.x).
-- The cleanup rules were written from the synthetic test receipt; on real receipts some stray characters remain (5.x.7),
+- The cleanup rules were written from the synthetic test receipt; on real receipts some stray characters remain (5.4.7),
   and the rules could also change text that was read correctly (for example a word made only of the letter O and digits).
-- Line ordering can join two printed lines that sit close together (TR002 and TR019, 5.x.7).
+- Line ordering can join two printed lines that sit close together (TR002 and TR019, 5.4.7).
 - The OCR text is not stored with the predictions; we checked the error causes on 4 receipts (8 of 16 wrong fields)
   by running the OCR step again, not on all of them.
 - CPU only; a GPU would shorten the OCR step but not every user has one.
