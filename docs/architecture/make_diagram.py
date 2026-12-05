@@ -77,7 +77,7 @@ text(1680, 186, "(Google Cloud)", 26, weight="bold", color=ORANGE)
 
 box(60, 175, 280, 150, "User", ["photo + question"])
 box(580, 175, 300, 150, "Gradio UI", ["ui/app.py"])
-box(1100, 175, 310, 150, "FastAPI backend", ["app/main.py"])
+box(1100, 175, 310, 150, "FastAPI backend", ["app/main.py", "/extract/compare: A + B"])
 
 box(60, 440, 640, 150, "Pipeline A: OpenCV + EasyOCR", ["EasyOCR: open-source · CPU · en, tr"],
     fill=BLUE_FILL, stroke=BLUE)
